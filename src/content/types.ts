@@ -1,0 +1,92 @@
+import type { StaticImageData } from "next/image";
+
+export type FechaId = "ene" | "feb" | "mar";
+export type Rama = "caballeros" | "damas";
+
+export interface Foto {
+  src: StaticImageData;
+  alt: string;
+  /** true mientras sea una imagen de reemplazo */
+  placeholder?: boolean;
+  /** object-position CSS */
+  posicion?: string;
+}
+
+export interface Fecha {
+  id: FechaId;
+  numero: string; // "01"
+  mes: string; // "Enero"
+  /** días ISO (YYYY-MM-DD) */
+  dias: string[];
+  nota: string;
+  foto: Foto;
+}
+
+export interface Sede {
+  id: string;
+  nombre: string;
+  nombreCorto: string;
+  /** null = a confirmar */
+  direccion: string | null;
+  mapsUrl: string | null;
+  foto: Foto;
+}
+
+export interface Nivel {
+  id: string; // "8va"
+  etiqueta: string; // "8va" | "Principiantes"
+  descripcion: string;
+}
+
+export interface Categoria {
+  rama: Rama;
+  nombre: string;
+  niveles: Nivel[];
+  fotos: Foto[];
+}
+
+export interface Premio {
+  titulo: string;
+  descripcion: string;
+  foto: Foto;
+}
+
+export interface Organizador {
+  nombre: string;
+  /** Formato internacional sin "+" ni espacios, p. ej. 5493813466538 */
+  whatsapp: string;
+  telefonoVisible: string;
+}
+
+export interface DatosPago {
+  /** Precio por pareja y por fecha, en pesos. null = a confirmar */
+  precioPorFecha: number | null;
+  alias: string | null;
+  cbu: string | null;
+  titular: string | null;
+  banco: string | null;
+}
+
+export interface Torneo {
+  nombre: string;
+  subtitulo: string;
+  temporada: string;
+  lema: string;
+  descripcion: string;
+  lugar: { ciudad: string; provincia: string; region: string };
+  /** Inicio de la primera fecha, ISO con zona horaria */
+  inicio: string;
+  fechas: Fecha[];
+  sedes: Sede[];
+  categorias: Categoria[];
+  premios: Premio[];
+  pago: DatosPago;
+  organizadores: Organizador[];
+  fotos: {
+    hero: Foto;
+    energia: Foto;
+    categoriasDefault: Foto;
+    cardones: Foto;
+    quebrada: Foto;
+  };
+}
