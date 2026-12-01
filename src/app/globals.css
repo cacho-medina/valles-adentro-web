@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ───────── Tokens del diseño Valle Adentro ───────── */
+@theme static {
+  --color-ink: #140b10; /* fondo base */
+  --color-plum: #24111c; /* superficies */
+  --color-wine: #4a1a2c;
+  --color-clay: #8e2e2a;
+  --color-rust: #d2551e;
+  --color-ember: #e0621a;
+  --color-orange: #f08a24; /* acento principal */
+  --color-sand: #f5b04a;
+  --color-peach: #fbd08a;
+  --color-cream: #f5ebdd; /* texto */
+  --color-bone: #fff6ea;
+  --color-dust: #e9d7c3; /* texto secundario */
+  --color-mute: #d9c6b4;
+  --color-teal: #2bb3c0; /* acento damas / foco */
+  --color-lime: #e8f24a; /* pelota */
+  --color-danger: #e8582a;
+
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-marker: var(--font-marker), cursive;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --breakpoint-xs: 25rem;
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ───────── Utilidades de marca ───────── */
+@utility h-display {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+@utility caps {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@utility marker {
+  font-family: var(--font-marker);
+  font-weight: 400;
+}
+/* Etiqueta tipo pincelada */
+@utility brush {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  display: inline-block;
+  clip-path: polygon(1% 10%, 99% 0, 100% 86%, 3% 100%);
+}
+/* Texto con degradé de atardecer */
+@utility text-sunset {
+  background: linear-gradient(180deg, #fbd08a 0%, #f5b04a 30%, #f08a24 65%, #e0621a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-sky {
+  background: linear-gradient(
+    180deg,
+    #140b10 0%,
+    #24111c 26%,
+    #4a1a2c 48%,
+    #8e2e2a 64%,
+    #d2551e 80%,
+    #f08a24 92%,
+    #f5b04a 100%
+  );
+}
+
+/* ───────── Animaciones ───────── */
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 120px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bounce {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.9;
+    scale: 1.08;
+  }
+}
+@keyframes zoomout {
+  from {
+    scale: 1.25;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.load-1 {
+  animation: fadeup 1s 0.1s var(--ease-out-soft) both;
+}
+.load-2 {
+  animation: fadeup 1s 0.25s var(--ease-out-soft) both;
+}
+.load-3 {
+  animation: fadeup 1s 0.4s var(--ease-out-soft) both;
+}
+
+/*
+ * Reveal al scrollear.
+ * Con soporte de scroll-driven animations se usa CSS puro.
+ * Sin soporte (Firefox), <Reveal> agrega data-reveal="in" con IntersectionObserver.
+ */
+[data-reveal] {
+  --reveal-delay: 0s;
+}
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  .zoom-on-scroll {
+    animation: zoomout linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@supports not (animation-timeline: view()) {
+  [data-reveal] {
+    opacity: 0;
+    translate: 0 50px;
+    transition:
+      opacity 0.8s var(--ease-out-soft) var(--reveal-delay),
+      translate 0.8s var(--ease-out-soft) var(--reveal-delay);
+  }
+  [data-reveal="in"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
