@@ -1,11 +1,35 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Cabecera } from "@/components/inscripcion/Cabecera";
 import { Wizard } from "@/components/inscripcion/Wizard";
 
-export const metadata = {
+const descripcion =
+  "Inscribí a tu pareja en el circuito: elegí fechas y categoría, cargá los datos y mirá cómo pagar.";
+
+// Al redefinir openGraph se pierde la imagen heredada: se vuelve a indicar.
+const imagen = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Valle Adentro, Circuito de Pádel de Verano en Santa María, Catamarca.",
+};
+
+export const metadata: Metadata = {
   title: "Inscripción",
-  description:
-    "Inscribí a tu pareja en el circuito: elegí fechas y categoría, cargá los datos y mirá cómo pagar.",
+  description: descripcion,
+  alternates: { canonical: "/inscripcion" },
+  openGraph: {
+    title: "Inscripción · Valle Adentro",
+    description: descripcion,
+    url: "/inscripcion",
+    images: [imagen],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Inscripción · Valle Adentro",
+    description: descripcion,
+    images: [imagen],
+  },
 };
 
 export default function InscripcionPage() {

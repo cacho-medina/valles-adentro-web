@@ -162,6 +162,8 @@ En orden del diseño, una sección por PR chico:
 - Imagen Open Graph generada (`opengraph-image.tsx`) — clave porque el link se va a compartir por WhatsApp.
 - Favicon / íconos desde el logo, `sitemap.ts`, `robots.ts`.
 - JSON-LD `SportsEvent` por cada fecha.
+- URL del sitio: `https://vallesadentro.joaquinmedina.com.ar` (configurable con `NEXT_PUBLIC_SITE_URL`).
+- La imagen para compartir (`src/app/opengraph-image.jpg`, 1200×630) es estática: hay que regenerarla si cambian las fechas o la identidad.
 
 ### Fase 7 — Performance y QA
 
@@ -174,7 +176,7 @@ En orden del diseño, una sección por PR chico:
 
 - Proyecto en Vercel con producción en `main`.
 - Vercel Analytics (opcional).
-- Dominio (pendiente de definir).
+- Dominio: subdominio `vallesadentro.joaquinmedina.com.ar` (agregarlo en Vercel y crear el CNAME en el DNS de joaquinmedina.com.ar).
 - Checklist de reemplazo de placeholders antes de anunciar.
 
 ---
@@ -189,8 +191,8 @@ En orden del diseño, una sección por PR chico:
 | 3 — Landing                   | ✅           |
 | 4 — Wizard                    | ✅           |
 | 5 — Responsive y a11y         | ✅           |
-| 6 — SEO                       | ⏳ siguiente |
-| 7 — Performance y QA          | —            |
+| 6 — SEO                       | ✅           |
+| 7 — Performance y QA          | ⏳ siguiente |
 | 8 — Lanzamiento               | —            |
 
 ## 7. Flujo de trabajo
@@ -206,7 +208,7 @@ En orden del diseño, una sección por PR chico:
 - [ ] Direcciones de Complejo Yokavil e Illanes Pádel
 - [ ] Fotos reales de pádel (4) y, si hay, de las canchas
 - [ ] Logo en alta resolución / vector
-- [ ] Dominio
+- [x] Dominio (subdominio de joaquinmedina.com.ar, por ahora)
 - [ ] Texto breve de uso de datos personales (DNI y teléfono)
 
 ## 9. Fuera de alcance de esta etapa

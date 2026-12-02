@@ -1,3 +1,4 @@
+import { DatosEstructurados } from "@/components/landing/DatosEstructurados";
 import { Categorias } from "@/components/landing/Categorias";
 import { CtaFinal } from "@/components/landing/CtaFinal";
 import { Energia } from "@/components/landing/Energia";
@@ -20,6 +21,7 @@ const CINTA = [
 export default function Home() {
   return (
     <>
+      <DatosEstructurados />
       <Hero />
       <Marquee items={CINTA} />
       <Manifiesto />

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SITE_URL } from "@/content/sitio";
 import { torneo } from "@/content/torneo";
 import "./globals.css";
 
@@ -18,12 +19,32 @@ const marker = localFont({
   display: "swap",
 });
 
+const titulo = `${torneo.nombre} — ${torneo.subtitulo}`;
+
 export const metadata: Metadata = {
-  title: {
-    default: `${torneo.nombre} — ${torneo.subtitulo}`,
-    template: `%s · ${torneo.nombre}`,
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: titulo, template: `%s · ${torneo.nombre}` },
   description: torneo.descripcion,
+  applicationName: torneo.nombre,
+  keywords: [
+    "pádel",
+    "torneo de pádel",
+    "Santa María",
+    "Catamarca",
+    "Valles Calchaquíes",
+    "circuito de verano",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: "/",
+    siteName: torneo.nombre,
+    title: titulo,
+    description: torneo.descripcion,
+  },
+  twitter: { card: "summary_large_image", title: titulo, description: torneo.descripcion },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
