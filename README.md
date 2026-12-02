@@ -29,4 +29,10 @@ En desarrollo, `/dev/ui` muestra el catálogo de componentes.
 - `src/components/ui/` — sistema de UI.
 - `src/assets/` — logo, fotos y fuentes.
 
+## Deploy
+
+- Repo: `cacho-medina/valles-adentro-web` · Proyecto en Vercel: `valles-adentro-web`.
+- Cada push a `main` despliega a producción en https://vallesadentro.joaquinmedina.com.ar. Las otras ramas generan un preview.
+- Variable de entorno: `NEXT_PUBLIC_SITE_URL` (ver `.env.example`).
+
 Plan de desarrollo: [`docs/PLAN.md`](docs/PLAN.md)
