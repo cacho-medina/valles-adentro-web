@@ -185,8 +185,8 @@ En orden del diseño, una sección por PR chico:
 | 0 — Fundaciones               | ✅           |
 | 1 — Contenido, tipos y lógica | ✅           |
 | 2 — Sistema de UI             | ✅           |
-| 3 — Landing                   | ⏳ siguiente |
-| 4 — Wizard                    | —            |
+| 3 — Landing                   | ✅           |
+| 4 — Wizard                    | ⏳ siguiente |
 | 5 — Responsive y a11y         | —            |
 | 6 — SEO                       | —            |
 | 7 — Performance y QA          | —            |
