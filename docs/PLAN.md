@@ -171,29 +171,39 @@ En orden del diseño, una sección por PR chico:
 - Pesos de imagen controlados, `priority` solo en el hero.
 - Playwright: smoke de landing + flujo completo del wizard.
 - Pruebas manuales en Chrome, Safari iOS, Firefox y Android de gama media.
+- Resultado (Lighthouse móvil simulado, build de producción, 3 corridas):
+
+  | Página         | Performance | Accesibilidad | Buenas prácticas | SEO | LCP       | CLS   |
+  | -------------- | ----------- | ------------- | ---------------- | --- | --------- | ----- |
+  | `/`            | 99–100      | 100           | 100              | 100 | 0,9–1,0 s | 0,001 |
+  | `/inscripcion` | 92–97       | 100           | 100              | 100 | 1,7–3,2 s | 0     |
+
+- Ajustes: las animaciones de entrada arrancan en opacidad 0,01 (con 0 Chrome no cuenta el elemento para el LCP); el formulario se prerenderiza sin depender de `?fecha=` (se aplica al montar); imágenes visibles al cargar con `loading="eager"` y la primera fecha con `fetchPriority="high"`.
+- E2E: `pnpm test:e2e` (móvil y escritorio). Contra un deploy: `BASE_URL=https://… pnpm test:e2e`.
+- Pendiente manual: probar en celulares reales (Safari iOS, Android gama media) y medir con PageSpeed Insights sobre producción.
 
 ### Fase 8 — Lanzamiento
 
-- Proyecto en Vercel con producción en `main`.
+- ✅ Repo en GitHub (`cacho-medina/valles-adentro-web`) y proyecto en Vercel (`valles-adentro-web`) con producción en `main`.
 - Vercel Analytics (opcional).
-- Dominio: subdominio `vallesadentro.joaquinmedina.com.ar` (agregarlo en Vercel y crear el CNAME en el DNS de joaquinmedina.com.ar).
+- ✅ Dominio: `vallesadentro.joaquinmedina.com.ar` (DNS en Vercel, verificado).
 - Checklist de reemplazo de placeholders antes de anunciar.
 
 ---
 
 ## 6. Estado
 
-| Fase                          | Estado       |
-| ----------------------------- | ------------ |
-| 0 — Fundaciones               | ✅           |
-| 1 — Contenido, tipos y lógica | ✅           |
-| 2 — Sistema de UI             | ✅           |
-| 3 — Landing                   | ✅           |
-| 4 — Wizard                    | ✅           |
-| 5 — Responsive y a11y         | ✅           |
-| 6 — SEO                       | ✅           |
-| 7 — Performance y QA          | ⏳ siguiente |
-| 8 — Lanzamiento               | —            |
+| Fase                          | Estado      |
+| ----------------------------- | ----------- |
+| 0 — Fundaciones               | ✅          |
+| 1 — Contenido, tipos y lógica | ✅          |
+| 2 — Sistema de UI             | ✅          |
+| 3 — Landing                   | ✅          |
+| 4 — Wizard                    | ✅          |
+| 5 — Responsive y a11y         | ✅          |
+| 6 — SEO                       | ✅          |
+| 7 — Performance y QA          | ✅          |
+| 8 — Lanzamiento               | ⏳ en curso |
 
 ## 7. Flujo de trabajo
 

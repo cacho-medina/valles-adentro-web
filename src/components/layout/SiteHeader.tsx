@@ -69,7 +69,7 @@ export function SiteHeader() {
             aria-label="Valle Adentro, ir al inicio"
             className="lg:justify-self-center"
           >
-            <Logo priority className="h-11 sm:h-[52px]" />
+            <Logo eager className="h-11 sm:h-[52px]" />
           </Link>
 
           {/* Escritorio: teléfono + CTA */}

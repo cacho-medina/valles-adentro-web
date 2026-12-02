@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Cabecera } from "@/components/inscripcion/Cabecera";
 import { Wizard } from "@/components/inscripcion/Wizard";
 
@@ -36,9 +35,7 @@ export default function InscripcionPage() {
   return (
     <main id="contenido" className="bg-ink min-h-dvh">
       <Cabecera />
-      <Suspense fallback={<div className="mx-auto h-[60vh] max-w-[1180px]" aria-busy="true" />}>
-        <Wizard />
-      </Suspense>
+      <Wizard />
     </main>
   );
 }

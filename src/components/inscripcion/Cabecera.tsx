@@ -16,7 +16,7 @@ export function Cabecera() {
           className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-2.5 sm:px-10"
         >
           <Link href="/" aria-label="Valle Adentro, ir al inicio">
-            <Logo priority className="h-11 sm:h-[52px]" />
+            <Logo eager className="h-11 sm:h-[52px]" />
           </Link>
           <Link
             href="/"
@@ -50,8 +50,9 @@ export function Cabecera() {
               src={torneo.fotos.quebrada.src}
               alt=""
               fill
-              sizes="60vw"
-              priority
+              sizes="(min-width: 640px) 50vw, 100vw"
+              quality={60}
+              loading="eager"
               className="object-cover"
               style={{ objectPosition: "50% 55%" }}
             />

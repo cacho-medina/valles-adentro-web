@@ -59,6 +59,8 @@ export function PasoFechas({
                 alt=""
                 fill
                 sizes="(min-width: 768px) 33vw, 100vw"
+                loading="eager"
+                fetchPriority={i === 0 ? "high" : "auto"}
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 style={{ objectPosition: f.foto.posicion }}
               />

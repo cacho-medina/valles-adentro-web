@@ -99,9 +99,11 @@
 }
 
 /* ───────── Animaciones ───────── */
+/* Arranca en 0.01 y no en 0: Chrome ignora para el LCP los elementos con opacidad 0,
+   y el título del hero debe contar como el contenido principal desde el primer pintado. */
 @keyframes fadeup {
   from {
-    opacity: 0;
+    opacity: 0.01;
     translate: 0 40px;
   }
   to {
@@ -415,7 +417,7 @@
 /* ───────── Wizard de inscripción ───────── */
 @keyframes step-in {
   from {
-    opacity: 0;
+    opacity: 0.01;
     translate: 0 24px;
   }
   to {

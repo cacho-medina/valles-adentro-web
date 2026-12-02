@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -25,27 +24,30 @@ function fechaDeUrl(valor: string | null): FechaId[] {
 }
 
 export function Wizard() {
-  const params = useSearchParams();
-  const [s, dispatch] = useReducer(reducer, fechaDeUrl(params.get("fecha")), estadoInicial);
+  // Se renderiza sin depender de la URL para que el formulario salga en el HTML estático;
+  // la fecha de ?fecha= y el borrador guardado se aplican al montar.
+  const [s, dispatch] = useReducer(reducer, [], estadoInicial);
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState("");
   const raiz = useRef<HTMLDivElement>(null);
   const primerRender = useRef(true);
 
-  // Recuperar un borrador de esta pestaña (si se recargó la página).
+  // Al montar: fecha preseleccionada desde ?fecha= y borrador de esta pestaña (si se recargó).
   useEffect(() => {
+    const desdeUrl = fechaDeUrl(new URLSearchParams(window.location.search).get("fecha"));
+    let estado: Estado | null = null;
     try {
       const guardado = sessionStorage.getItem(CLAVE);
-      if (!guardado) return;
-      const estado = JSON.parse(guardado) as Estado;
-      const desdeUrl = fechaDeUrl(params.get("fecha"));
-      if (desdeUrl.length && estado.paso === 1) estado.fechas = desdeUrl;
-      dispatch({ tipo: "restaurar", estado });
+      if (guardado) estado = JSON.parse(guardado) as Estado;
     } catch {
       /* sin almacenamiento: se arranca de cero */
     }
-    // Solo al montar.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (estado) {
+      if (desdeUrl.length && estado.paso === 1) estado.fechas = desdeUrl;
+      dispatch({ tipo: "restaurar", estado });
+    } else if (desdeUrl.length) {
+      dispatch({ tipo: "restaurar", estado: estadoInicial(desdeUrl) });
+    }
   }, []);
 
   useEffect(() => {
