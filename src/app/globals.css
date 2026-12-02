@@ -32,6 +32,7 @@
   html {
     background: var(--color-ink);
     color-scheme: dark;
+    overflow-x: clip;
     scroll-behavior: smooth;
   }
   body {
@@ -208,6 +209,206 @@
   [data-reveal="in"] {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+/* ───────── Hero: jugador sacando, sol y montañas ───────── */
+@keyframes racket {
+  0% {
+    transform: rotate(-25deg);
+  }
+  32% {
+    transform: rotate(-62deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+  62% {
+    transform: rotate(118deg);
+  }
+  80% {
+    transform: rotate(118deg);
+  }
+  100% {
+    transform: rotate(-25deg);
+  }
+}
+@keyframes toss {
+  0%,
+  10% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+  80% {
+    transform: rotate(-20deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes lean {
+  0%,
+  30% {
+    transform: rotate(0deg);
+  }
+  52% {
+    transform: rotate(-4deg);
+  }
+  64% {
+    transform: rotate(-7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes serve-ball {
+  0%,
+  12% {
+    transform: translate(0, 0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+  }
+  28% {
+    transform: translate(10px, 162px);
+    animation-timing-function: cubic-bezier(0, 0, 0.5, 1);
+  }
+  42% {
+    transform: translate(20px, 50px);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 1);
+  }
+  50% {
+    transform: translate(24px, 66px);
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.4, 1);
+  }
+  74% {
+    transform: translate(-260px, -40px);
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+  92% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  93%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+@keyframes sun-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes mpx-1 {
+  to {
+    translate: 0 150px;
+  }
+}
+@keyframes mpx-2 {
+  to {
+    translate: 0 90px;
+  }
+}
+@keyframes mpx-3 {
+  to {
+    translate: 0 30px;
+  }
+}
+@keyframes sun-px {
+  to {
+    translate: 0 200px;
+  }
+}
+@keyframes text-px {
+  to {
+    translate: 0 -60px;
+    opacity: 0.35;
+  }
+}
+
+.anim-racket {
+  animation: racket 2.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+.anim-toss {
+  animation: toss 2.6s ease-in-out infinite;
+}
+.anim-lean {
+  animation: lean 2.6s ease-in-out infinite;
+}
+.anim-serve-ball {
+  animation: serve-ball 2.6s linear infinite;
+}
+.anim-sun-in {
+  animation: sun-in 1.6s var(--ease-out-soft) both;
+}
+.anim-glow {
+  animation: glow 6s ease-in-out infinite;
+}
+.anim-rise {
+  animation: rise 1.4s var(--ease-out-soft) both;
+}
+.anim-shimmer {
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@supports (animation-timeline: scroll()) {
+  .px-m1,
+  .px-m2,
+  .px-m3,
+  .px-sun,
+  .px-text {
+    animation-timeline: scroll(root);
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+    animation-range: 0 1000px;
+  }
+  .px-m1 {
+    animation-name: mpx-1;
+  }
+  .px-m2 {
+    animation-name: mpx-2;
+  }
+  .px-m3 {
+    animation-name: mpx-3;
+  }
+  .px-sun {
+    animation-name: sun-px;
+  }
+  .px-text {
+    animation-name: text-px;
+    animation-range: 0 800px;
+  }
+}
+
+/* Reveal escalonado para grupos (manifiesto, premios) */
+@supports (animation-timeline: view()) {
+  [data-reveal][data-stagger="1"] {
+    animation-range: entry 8% cover 30%;
+  }
+  [data-reveal][data-stagger="2"] {
+    animation-range: entry 16% cover 38%;
   }
 }
 

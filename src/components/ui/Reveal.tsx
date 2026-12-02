@@ -9,13 +9,17 @@ import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode
  */
 export function Reveal({
   as: Tag = "div",
-  delay = 0,
+  delay,
+  stagger = 0,
   className,
   style,
   children,
 }: {
   as?: ElementType;
+  /** Retraso (s) del fallback con IntersectionObserver. Por defecto: stagger × 0,12 s */
   delay?: number;
+  /** 0, 1 o 2: escalona la entrada dentro de un grupo */
+  stagger?: 0 | 1 | 2;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
@@ -49,8 +53,9 @@ export function Reveal({
     <Tag
       ref={ref}
       data-reveal=""
+      data-stagger={stagger || undefined}
       className={className}
-      style={{ ...style, ["--reveal-delay" as string]: `${delay}s` }}
+      style={{ ...style, ["--reveal-delay" as string]: `${delay ?? stagger * 0.12}s` }}
     >
       {children}
     </Tag>
