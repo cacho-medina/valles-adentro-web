@@ -10,14 +10,14 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="bg-sky relative min-h-[1080px] overflow-hidden sm:min-h-[1000px] lg:min-h-[1010px]"
+      className="bg-sky relative min-h-[1080px] overflow-hidden sm:min-h-[1180px] lg:min-h-[1010px]"
     >
       <Grain />
 
       {/* Sol con jugador */}
       <div
         aria-hidden="true"
-        className="px-sun absolute right-[-24px] bottom-[170px] h-[260px] w-[232px] sm:top-[380px] sm:right-[4%] sm:bottom-auto sm:h-[400px] sm:w-[357px] lg:top-24 lg:right-[9%] lg:h-[470px] lg:w-[420px]"
+        className="px-sun absolute right-[-24px] bottom-[170px] h-[260px] w-[232px] sm:right-[3%] sm:bottom-[400px] sm:h-[290px] sm:w-[259px] lg:top-[340px] lg:-right-10 lg:bottom-auto lg:h-[380px] lg:w-[340px] xl:top-24 xl:right-[4%] xl:h-[470px] xl:w-[420px] 2xl:right-[9%]"
       >
         <div className="anim-glow absolute -top-15 -left-25 size-[155%] rounded-full bg-[radial-gradient(circle,rgba(245,176,74,.55)_0%,rgba(240,138,36,.2)_40%,rgba(240,138,36,0)_66%)]" />
         <SunPlayer />

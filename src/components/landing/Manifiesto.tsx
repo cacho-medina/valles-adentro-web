@@ -34,7 +34,7 @@ export function Manifiesto() {
           </p>
           <PadelBall className="hidden size-20 animate-[spin_12s_linear_infinite] sm:block" />
         </Reveal>
-        <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+        <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
           {PILARES.map((p, i) => (
             <Reveal
               key={p.titulo}
@@ -42,7 +42,7 @@ export function Manifiesto() {
               className={`flex flex-col gap-3.5 border-t-[3px] pt-5 ${p.borde}`}
             >
               <span
-                className={`h-display text-[clamp(2.6rem,4.15vw,4.75rem)] leading-[.9] ${p.color}`}
+                className={`h-display text-[clamp(2.6rem,3.5vw,4.75rem)] leading-[.9] ${p.color}`}
               >
                 {p.titulo}
               </span>

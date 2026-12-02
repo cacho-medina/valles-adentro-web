@@ -47,13 +47,13 @@ export function Fechas() {
                 />
                 <span className="absolute inset-x-6 top-6 flex items-center justify-between">
                   <span className="caps bg-ink/65 rounded-full px-3 py-2">Fecha {f.numero}</span>
-                  <span className="caps text-sand">Inscribirme ↗</span>
+                  <span className="caps text-sand hidden lg:inline">Inscribirme ↗</span>
                 </span>
                 <span className="absolute inset-x-6 bottom-7 flex flex-col items-start gap-2.5">
                   <BrushLabel rotate={ROT[i]} className="text-[28px] sm:text-3xl">
                     {f.mes}
                   </BrushLabel>
-                  <span className="h-display text-sunset text-[clamp(4.5rem,9vw,5.75rem)] leading-[.85]">
+                  <span className="h-display text-sunset text-[clamp(3.5rem,6.2vw,5.75rem)] leading-[.85]">
                     {rangoDias(f.dias)}
                   </span>
                   <span className="text-dust text-sm">{f.nota}</span>

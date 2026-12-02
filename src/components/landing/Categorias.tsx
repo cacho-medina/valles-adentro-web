@@ -50,9 +50,9 @@ export function Categorias() {
           </p>
         </Reveal>
 
-        <div className="grid items-start gap-12 lg:grid-cols-3">
+        <div className="grid items-start gap-12 md:grid-cols-2 xl:grid-cols-3">
           {/* Foto que cambia según la categoría */}
-          <Reveal className="sticky top-24 hidden lg:block">
+          <Reveal className="sticky top-24 hidden xl:block">
             <TornPaper seed={29} profundidad={11} className="relative h-[470px]">
               {fotos.map(({ key, foto }) => (
                 <Image

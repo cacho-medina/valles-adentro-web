@@ -193,6 +193,7 @@ export function Wizard() {
                 </Button>
               )}
               <span
+                id="wizard-ayuda"
                 role="status"
                 className={cn(
                   "truncate text-sm font-semibold",
@@ -205,10 +206,9 @@ export function Wizard() {
             <Button
               size="lg"
               onClick={() => dispatch({ tipo: "siguiente" })}
-              className={cn(
-                "shrink-0 px-5 text-[13px] sm:px-7 sm:text-[15px]",
-                !listo && "opacity-60",
-              )}
+              aria-describedby="wizard-ayuda"
+              data-listo={listo}
+              className="shrink-0 px-5 text-[13px] sm:px-7 sm:text-[15px]"
             >
               {etiquetaSiguiente} <ArrowRight className="size-4" />
             </Button>

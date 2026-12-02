@@ -16,7 +16,7 @@ Diseño de referencia: artifact "Valle Adentro — Circuito de Pádel" (`Main.dc
 | Estilos             | Tailwind CSS v4 (tokens del diseño en `@theme`)                                  |
 | Fuentes             | Montserrat (variable) + Permanent Marker autoalojadas con `next/font/local`      |
 | Animación de scroll | CSS `animation-timeline: view()` + fallback con `IntersectionObserver` (Firefox) |
-| Animación puntual   | Motion (solo hero y transiciones del wizard)                                     |
+| Animación puntual   | CSS (keyframes propias); sin librerías de animación                              |
 | Formularios         | `useReducer` + `zod` (validación con el mismo esquema que el panel)              |
 | Imágenes            | `next/image` (AVIF/WebP, `sizes`, lazy)                                          |
 | Calidad             | ESLint + Prettier, Playwright (smoke e2e)                                        |
@@ -154,6 +154,7 @@ En orden del diseño, una sección por PR chico:
 - Revisión por breakpoint; el hero y el wizard son los críticos.
 - Navegación con teclado, foco visible, contraste AA, `alt` en todas las fotos reales, `lang="es-AR"`.
 - `prefers-reduced-motion` desactiva animaciones decorativas.
+- Resultado: auditoría axe (WCAG 2.1 AA) sin violaciones en la landing, en los 4 pasos del formulario y con el menú móvil abierto; sin scroll horizontal en 360, 768, 1024 y 1440 px; enlace "Saltar al contenido" y foco visible en todos los controles.
 
 ### Fase 6 — SEO y compartir
 
@@ -187,8 +188,8 @@ En orden del diseño, una sección por PR chico:
 | 2 — Sistema de UI             | ✅           |
 | 3 — Landing                   | ✅           |
 | 4 — Wizard                    | ✅           |
-| 5 — Responsive y a11y         | ⏳ siguiente |
-| 6 — SEO                       | —            |
+| 5 — Responsive y a11y         | ✅           |
+| 6 — SEO                       | ⏳ siguiente |
 | 7 — Performance y QA          | —            |
 | 8 — Lanzamiento               | —            |
 
