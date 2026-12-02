@@ -93,3 +93,89 @@ export function Check(props: P) {
     </svg>
   );
 }
+
+export function ArrowLeft(props: P) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+const linea = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+export function User(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...linea} {...props}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+    </svg>
+  );
+}
+
+export function IdCard(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...linea} {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <circle cx="9" cy="11" r="2" />
+      <path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13.5h3" />
+    </svg>
+  );
+}
+
+export function Pin(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...linea} {...props}>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </svg>
+  );
+}
+
+export function Chat(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...linea} {...props}>
+      <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" />
+    </svg>
+  );
+}
+
+export function Racket(props: P) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" {...props}>
+      <ellipse cx="26" cy="24" rx="17" ry="20" transform="rotate(-30 26 24)" fill="currentColor" />
+      <g fill="#140B10" opacity=".55">
+        {[
+          [20, 14],
+          [27, 12],
+          [17, 21],
+          [24, 19],
+          [31, 17],
+          [21, 27],
+          [28, 25],
+          [35, 23],
+          [25, 32],
+          [32, 30],
+        ].map(([x, y]) => (
+          <circle key={`${x}-${y}`} cx={x} cy={y} r="1.9" />
+        ))}
+      </g>
+      <path d="M38 40 L54 58" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+    </svg>
+  );
+}

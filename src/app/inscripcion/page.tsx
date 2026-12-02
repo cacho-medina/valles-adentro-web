@@ -1,20 +1,20 @@
-import Link from "next/link";
+import { Suspense } from "react";
+import { Cabecera } from "@/components/inscripcion/Cabecera";
+import { Wizard } from "@/components/inscripcion/Wizard";
 
-export const metadata = { title: "Inscripción" };
+export const metadata = {
+  title: "Inscripción",
+  description:
+    "Inscribí a tu pareja en el circuito: elegí fechas y categoría, cargá los datos y mirá cómo pagar.",
+};
 
-// Provisoria: el wizard de inscripción llega en la Fase 4.
 export default function InscripcionPage() {
   return (
-    <main className="bg-sky grid min-h-dvh place-items-center px-6 text-center">
-      <div className="flex flex-col items-center gap-6">
-        <h1 className="h-display text-5xl">
-          Inscribite <span className="text-sunset">en el valle</span>
-        </h1>
-        <p className="text-dust">El formulario está en construcción.</p>
-        <Link href="/" className="text-sand font-bold underline underline-offset-4">
-          Volver al inicio
-        </Link>
-      </div>
+    <main id="contenido" className="bg-ink min-h-dvh">
+      <Cabecera />
+      <Suspense fallback={<div className="mx-auto h-[60vh] max-w-[1180px]" aria-busy="true" />}>
+        <Wizard />
+      </Suspense>
     </main>
   );
 }

@@ -1,0 +1,234 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useEffect, useReducer, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "@/components/icons";
+import { Button } from "@/components/ui/Button";
+import { torneo } from "@/content/torneo";
+import type { FechaId } from "@/content/types";
+import { inscripcionSchema } from "@/lib/inscripcion/schema";
+import { mensajeInscripcion } from "@/lib/inscripcion/whatsapp";
+import { cn } from "@/lib/cn";
+import { estadoInicial, jugadorValido, reducer, type Estado } from "./estado";
+import { ModalConfirmacion } from "./ModalConfirmacion";
+import { PasoCategoria } from "./PasoCategoria";
+import { PasoFechas } from "./PasoFechas";
+import { PasoPago } from "./PasoPago";
+import { PasoPareja } from "./PasoPareja";
+import { Stepper } from "./Stepper";
+
+const CLAVE = "valle-adentro:inscripcion";
+const IDS = torneo.fechas.map((f) => f.id);
+
+function fechaDeUrl(valor: string | null): FechaId[] {
+  return valor && (IDS as string[]).includes(valor) ? [valor as FechaId] : [];
+}
+
+export function Wizard() {
+  const params = useSearchParams();
+  const [s, dispatch] = useReducer(reducer, fechaDeUrl(params.get("fecha")), estadoInicial);
+  const [enviando, setEnviando] = useState(false);
+  const [errorEnvio, setErrorEnvio] = useState("");
+  const raiz = useRef<HTMLDivElement>(null);
+  const primerRender = useRef(true);
+
+  // Recuperar un borrador de esta pestaña (si se recargó la página).
+  useEffect(() => {
+    try {
+      const guardado = sessionStorage.getItem(CLAVE);
+      if (!guardado) return;
+      const estado = JSON.parse(guardado) as Estado;
+      const desdeUrl = fechaDeUrl(params.get("fecha"));
+      if (desdeUrl.length && estado.paso === 1) estado.fechas = desdeUrl;
+      dispatch({ tipo: "restaurar", estado });
+    } catch {
+      /* sin almacenamiento: se arranca de cero */
+    }
+    // Solo al montar.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(CLAVE, JSON.stringify(s));
+    } catch {
+      /* ignorar */
+    }
+  }, [s]);
+
+  // Al cambiar de paso: subir al formulario y llevar el foco al título.
+  useEffect(() => {
+    if (primerRender.current) {
+      primerRender.current = false;
+      return;
+    }
+    raiz.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(`paso-${s.paso}`)?.focus({ preventScroll: true });
+  }, [s.paso]);
+
+  // Datos derivados
+  const categoria = torneo.categorias.find((c) => c.rama === s.rama);
+  const nivel = categoria?.niveles.find((n) => n.id === s.nivel);
+  const categoriaTexto = categoria
+    ? `${categoria.nombre}${nivel ? ` ${nivel.etiqueta}` : ""}`
+    : "—";
+  const fechasTexto = s.fechas.length
+    ? torneo.fechas
+        .filter((f) => s.fechas.includes(f.id))
+        .map((f) => f.mes)
+        .join(", ")
+    : "Sin elegir";
+  const n1 = s.jugadores[0].nombre.trim() || "Jugador/a 1";
+  const n2 = s.jugadores[1].nombre.trim() || "Jugador/a 2";
+
+  const payload = {
+    fechas: s.fechas,
+    rama: s.rama,
+    nivel: s.nivel ?? "",
+    jugadores: s.jugadores,
+    comentarios: s.comentarios,
+  };
+  const valida = inscripcionSchema.safeParse(payload);
+  const mensaje = valida.success ? mensajeInscripcion(valida.data, torneo) : "";
+
+  const confirmar = async () => {
+    if (!valida.success) {
+      setErrorEnvio("Hay datos incompletos. Revisalos antes de confirmar.");
+      return;
+    }
+    setEnviando(true);
+    setErrorEnvio("");
+    try {
+      const res = await fetch("/api/inscripciones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      dispatch({ tipo: "confirmado" });
+    } catch {
+      setErrorEnvio("No pudimos registrar la inscripción. Revisá tu conexión y probá de nuevo.");
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  // Barra de navegación
+  let etiquetaSiguiente = "Siguiente";
+  if (s.paso === 1) etiquetaSiguiente = "Siguiente: categoría";
+  if (s.paso === 2) etiquetaSiguiente = "Siguiente: la pareja";
+  if (s.paso === 3)
+    etiquetaSiguiente = s.activo === 0 ? "Siguiente: jugador/a 2" : "Confirmar datos";
+  const listo =
+    (s.paso === 1 && s.fechas.length > 0) ||
+    (s.paso === 2 && !!s.rama && !!s.nivel) ||
+    (s.paso === 3 &&
+      (s.activo === 0
+        ? jugadorValido(s.jugadores[0])
+        : jugadorValido(s.jugadores[0]) && jugadorValido(s.jugadores[1])));
+  const ayuda =
+    s.aviso ||
+    (s.paso === 1
+      ? s.fechas.length
+        ? `${s.fechas.length} ${s.fechas.length === 1 ? "fecha elegida" : "fechas elegidas"}`
+        : "Elegí una o más fechas"
+      : s.paso === 2
+        ? categoriaTexto
+        : `Cargando jugador/a ${s.activo + 1}`);
+  const puedeVolver = s.paso > 1 && s.paso < 4;
+
+  return (
+    <div ref={raiz} className="scroll-mt-20">
+      <Stepper paso={s.paso} irA={(paso) => dispatch({ tipo: "irA", paso })} />
+
+      <div className="mx-auto max-w-[1180px] px-4 pt-10 pb-32 sm:px-6 sm:pt-12">
+        {s.paso === 1 && (
+          <PasoFechas
+            fechas={s.fechas}
+            toggle={(id, orden) => dispatch({ tipo: "toggleFecha", id, orden })}
+            todas={(orden) => dispatch({ tipo: "todasFechas", orden })}
+          />
+        )}
+        {s.paso === 2 && (
+          <PasoCategoria
+            rama={s.rama}
+            nivel={s.nivel}
+            elegirRama={(rama) => dispatch({ tipo: "rama", rama })}
+            elegirNivel={(nivel) => dispatch({ tipo: "nivel", nivel })}
+          />
+        )}
+        {s.paso === 3 && (
+          <PasoPareja
+            estado={s}
+            activar={(i) => dispatch({ tipo: "activar", i })}
+            cambiar={(i, campo, valor) => dispatch({ tipo: "campo", i, campo, valor })}
+            comentar={(valor) => dispatch({ tipo: "comentarios", valor })}
+          />
+        )}
+        {s.paso === 4 && (
+          <PasoPago
+            pareja={`${n1} y ${n2}`}
+            categoria={categoriaTexto}
+            fechasTexto={fechasTexto}
+            cantidadFechas={s.fechas.length}
+            mensaje={mensaje}
+            editar={() => dispatch({ tipo: "irA", paso: 3 })}
+          />
+        )}
+      </div>
+
+      {s.paso < 4 && (
+        <div className="border-cream/10 bg-ink/90 sticky bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+              {puedeVolver && (
+                <Button
+                  variant="ghost"
+                  onClick={() => dispatch({ tipo: "atras" })}
+                  className="px-2 sm:px-3"
+                >
+                  <ArrowLeft className="size-4" />
+                  <span className="hidden sm:inline">Atrás</span>
+                  <span className="sr-only sm:hidden">Atrás</span>
+                </Button>
+              )}
+              <span
+                role="status"
+                className={cn(
+                  "truncate text-sm font-semibold",
+                  s.aviso ? "text-[#FF9C6E]" : "text-dust",
+                )}
+              >
+                {ayuda}
+              </span>
+            </div>
+            <Button
+              size="lg"
+              onClick={() => dispatch({ tipo: "siguiente" })}
+              className={cn(
+                "shrink-0 px-5 text-[13px] sm:px-7 sm:text-[15px]",
+                !listo && "opacity-60",
+              )}
+            >
+              {etiquetaSiguiente} <ArrowRight className="size-4" />
+            </Button>
+          </div>
+        </div>
+      )}
+
+      <ModalConfirmacion
+        abierto={s.modal}
+        fechasTexto={fechasTexto}
+        categoria={categoriaTexto}
+        jugadores={s.jugadores}
+        enviando={enviando}
+        error={errorEnvio}
+        cerrar={() => {
+          setErrorEnvio("");
+          dispatch({ tipo: "cerrarModal" });
+        }}
+        confirmar={confirmar}
+      />
+    </div>
+  );
+}

@@ -1,11 +1,21 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
 /** Pelota de pádel en SVG (lima con costura blanca). */
-export function PadelBall({ className, title }: { className?: string; title?: string }) {
+export function PadelBall({
+  className,
+  title,
+  style,
+}: {
+  className?: string;
+  title?: string;
+  style?: CSSProperties;
+}) {
   return (
     <svg
       viewBox="0 0 64 64"
       className={cn("shrink-0", className)}
+      style={style}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}

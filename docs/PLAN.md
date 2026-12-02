@@ -17,7 +17,7 @@ Diseño de referencia: artifact "Valle Adentro — Circuito de Pádel" (`Main.dc
 | Fuentes             | Montserrat (variable) + Permanent Marker autoalojadas con `next/font/local`      |
 | Animación de scroll | CSS `animation-timeline: view()` + fallback con `IntersectionObserver` (Firefox) |
 | Animación puntual   | Motion (solo hero y transiciones del wizard)                                     |
-| Formularios         | `react-hook-form` + `zod`                                                        |
+| Formularios         | `useReducer` + `zod` (validación con el mismo esquema que el panel)              |
 | Imágenes            | `next/image` (AVIF/WebP, `sizes`, lazy)                                          |
 | Calidad             | ESLint + Prettier, Playwright (smoke e2e)                                        |
 | Paquetes            | pnpm                                                                             |
@@ -139,7 +139,7 @@ En orden del diseño, una sección por PR chico:
 ### Fase 4 — Wizard de inscripción
 
 - Página `/inscripcion` con cabecera collage y stepper (Fecha → Categoría → Pareja → Pago).
-- Estado en un `useReducer`; preselección de fecha desde `?fecha=`.
+- Estado en un `useReducer` (`estado.ts`, con tests); preselección de fecha desde `?fecha=`; borrador en `sessionStorage`.
 - Validación por paso con zod; errores accesibles (`aria-invalid`, `aria-describedby`).
 - Paso 3: dos jugadores/as con tarjetas de resumen y estado.
 - Modal de confirmación antes del pago.
@@ -186,8 +186,8 @@ En orden del diseño, una sección por PR chico:
 | 1 — Contenido, tipos y lógica | ✅           |
 | 2 — Sistema de UI             | ✅           |
 | 3 — Landing                   | ✅           |
-| 4 — Wizard                    | ⏳ siguiente |
-| 5 — Responsive y a11y         | —            |
+| 4 — Wizard                    | ✅           |
+| 5 — Responsive y a11y         | ⏳ siguiente |
 | 6 — SEO                       | —            |
 | 7 — Performance y QA          | —            |
 | 8 — Lanzamiento               | —            |
