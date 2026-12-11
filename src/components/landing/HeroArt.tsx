@@ -1,5 +1,7 @@
 /** Ilustraciones del hero: sol con jugador sacando, montañas, cardones y río. Todo decorativo. */
 
+import { cn } from "@/lib/cn";
+
 export function SunPlayer() {
   return (
     <svg
@@ -56,12 +58,16 @@ export function SunPlayer() {
   );
 }
 
-export function Mountains() {
+/** `compacto` achica montañas y cardones para cabeceras más bajas (página de inscripción). */
+export function Mountains({ compacto = false }: { compacto?: boolean }) {
   const capa = "absolute inset-0 size-full";
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[300px] sm:h-[470px]"
+      className={cn(
+        "pointer-events-none absolute inset-x-0 bottom-0",
+        compacto ? "h-[200px] sm:h-[300px]" : "h-[300px] sm:h-[470px]",
+      )}
     >
       <div className="anim-rise absolute inset-0" style={{ animationDelay: ".1s" }}>
         <svg viewBox="0 0 1440 460" preserveAspectRatio="none" className={`px-m1 ${capa}`}>
@@ -122,7 +128,10 @@ export function Mountains() {
         <svg
           viewBox="0 0 1440 300"
           preserveAspectRatio="xMidYMax slice"
-          className="absolute inset-x-0 bottom-[18px] h-[200px] w-full sm:h-[300px]"
+          className={cn(
+            "absolute inset-x-0 w-full",
+            compacto ? "bottom-[12px] h-[130px] sm:h-[190px]" : "bottom-[18px] h-[200px] sm:h-[300px]",
+          )}
         >
           <g fill="none" stroke="#140B10" strokeLinecap="round" strokeLinejoin="round">
             <path d="M90 290 V150 M90 225 H62 V180 M90 200 H118 V160" strokeWidth="15" />
