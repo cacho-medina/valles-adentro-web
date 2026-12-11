@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Racket } from "@/components/icons";
 import { torneo } from "@/content/torneo";
 import type { Rama } from "@/content/types";
@@ -17,6 +18,16 @@ export function PasoCategoria({
 }) {
   const categoria = torneo.categorias.find((c) => c.rama === rama);
   const damas = rama === "damas";
+  const niveles = useRef<HTMLDivElement>(null);
+  const llevarANiveles = useRef(false);
+
+  // Al elegir la rama, los niveles aparecen abajo: en celular quedaban fuera de pantalla.
+  useEffect(() => {
+    if (!llevarANiveles.current || !niveles.current) return;
+    llevarANiveles.current = false;
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    niveles.current.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "nearest" });
+  }, [rama]);
   return (
     <section aria-labelledby="paso-2" className="anim-step-in flex flex-col gap-7">
       <EncabezadoPaso n={2} id="paso-2" titulo="Elegí tu" resaltado="categoría" />
@@ -30,7 +41,10 @@ export function PasoCategoria({
               key={c.rama}
               type="button"
               aria-pressed={on}
-              onClick={() => elegirRama(c.rama)}
+              onClick={() => {
+                llevarANiveles.current = true;
+                elegirRama(c.rama);
+              }}
               className={cn(
                 "relative flex h-[180px] items-start justify-between overflow-hidden rounded-[28px] border-[3px] p-6 text-left transition-[border-color,box-shadow,background] duration-300 sm:h-[300px] sm:p-7",
                 on
@@ -66,7 +80,11 @@ export function PasoCategoria({
       </div>
 
       {categoria && (
-        <div key={categoria.rama} className="anim-step-in flex flex-col gap-4">
+        <div
+          key={categoria.rama}
+          ref={niveles}
+          className="anim-step-in flex scroll-mt-24 scroll-mb-40 flex-col gap-4"
+        >
           <span className="h-display text-xl">
             Nivel <span className={damas ? "text-teal" : "text-orange"}>{categoria.nombre}</span>
           </span>

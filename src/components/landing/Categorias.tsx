@@ -52,15 +52,19 @@ export function Categorias() {
 
         <div className="grid items-start gap-12 md:grid-cols-2 xl:grid-cols-3">
           {/* Foto que cambia según la categoría */}
-          <Reveal className="sticky top-24 hidden xl:block">
-            <TornPaper seed={29} profundidad={11} className="relative h-[470px]">
+          <Reveal className="sticky top-[84px] z-10 md:col-span-2 xl:top-24 xl:col-span-1">
+            <TornPaper
+              seed={29}
+              profundidad={11}
+              className="relative h-[220px] sm:h-[300px] xl:h-[470px]"
+            >
               {fotos.map(({ key, foto }) => (
                 <Image
                   key={key}
                   src={foto.src}
                   alt={key === claveActiva ? foto.alt : ""}
                   fill
-                  sizes="33vw"
+                  sizes="(min-width: 1280px) 33vw, 100vw"
                   className={cn(
                     "ease-out-soft object-cover transition-[opacity,scale] duration-700",
                     key === claveActiva ? "scale-100 opacity-100" : "scale-[1.08] opacity-0",

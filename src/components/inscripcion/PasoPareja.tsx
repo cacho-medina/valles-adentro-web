@@ -107,7 +107,7 @@ export function PasoPareja({
                 )}
               >
                 {ok && <Check className="size-3.5" />}
-                {ok ? "Completo" : activo ? "Cargando…" : "Pendiente"}
+                {ok ? "Completo" : activo ? "Completando" : "Pendiente"}
               </span>
             </button>
           );

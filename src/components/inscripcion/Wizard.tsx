@@ -136,7 +136,7 @@ export function Wizard() {
         : "Elegí una o más fechas"
       : s.paso === 2
         ? `${fechasTexto} · ${categoria ? categoriaTexto : "elegí la categoría"}`
-        : `Cargando jugador/a ${s.activo + 1}`);
+        : `Completando jugador/a ${s.activo + 1}`);
   const puedeVolver = s.paso > 1 && s.paso < 4;
 
   return (

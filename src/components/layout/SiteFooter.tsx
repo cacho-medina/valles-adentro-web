@@ -69,9 +69,12 @@ export function SiteFooter() {
             </ButtonLink>
           </div>
         </div>
-        <Reveal className="h-display text-sunset text-[9.4vw] leading-[.82] whitespace-nowrap">
-          <span aria-hidden="true">{torneo.nombre}</span>
-        </Reveal>
+        {/* El tamaño sale del ancho real del contenedor (no de la ventana): nunca se recorta */}
+        <div className="[container-type:inline-size]">
+          <Reveal className="h-display text-sunset text-[10cqi] leading-[.86] whitespace-nowrap">
+            <span aria-hidden="true">{torneo.nombre}</span>
+          </Reveal>
+        </div>
         <div className="border-cream/15 text-mute flex flex-wrap justify-between gap-5 border-t pt-5 text-[13px]">
           <span>
             {torneo.nombre} · {torneo.subtitulo}

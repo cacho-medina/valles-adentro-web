@@ -5,19 +5,19 @@ const PILARES = [
   {
     titulo: "Deporte.",
     texto: "Caballeros y damas, de principiantes a 5ta. Cada pareja compite en su nivel.",
-    borde: "border-cream",
+    borde: "border-t-cream",
     color: "text-bone",
   },
   {
     titulo: "Comunidad.",
     texto: "Un circuito hecho por y para la gente del valle.",
-    borde: "border-orange",
+    borde: "border-t-orange",
     color: "text-sunset",
   },
   {
     titulo: "Encuentro.",
     texto: "Atardeceres calchaquíes entre partido y partido.",
-    borde: "border-teal",
+    borde: "border-t-teal",
     color: "text-teal",
   },
 ] as const;
@@ -34,16 +34,15 @@ export function Manifiesto() {
           </p>
           <PadelBall className="hidden size-20 animate-[spin_12s_linear_infinite] sm:block" />
         </Reveal>
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
+        <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
           {PILARES.map((p, i) => (
             <Reveal
               key={p.titulo}
               stagger={i as 0 | 1 | 2}
-              className={`flex flex-col gap-3.5 border-t-[3px] pt-5 ${p.borde}`}
+              className={`bg-plum/70 flex flex-col items-center gap-3.5 rounded-[28px] border border-t-[3px] border-cream/10 px-6 py-10 text-center [container-type:inline-size] sm:px-8 sm:py-12 ${p.borde}`}
             >
-              <span
-                className={`h-display text-[clamp(2.6rem,3.5vw,4.75rem)] leading-[.9] ${p.color}`}
-              >
+              {/* Tamaño atado al ancho de la card: la palabra más larga nunca se recorta */}
+              <span className={`h-display text-[clamp(1.5rem,10cqi,4rem)] leading-[.9] ${p.color}`}>
                 {p.titulo}
               </span>
               <span className="text-mute max-w-[300px] text-[15px] leading-relaxed">{p.texto}</span>

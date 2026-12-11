@@ -66,7 +66,7 @@ export function Mountains({ compacto = false }: { compacto?: boolean }) {
       aria-hidden="true"
       className={cn(
         "pointer-events-none absolute inset-x-0 bottom-0",
-        compacto ? "h-[200px] sm:h-[300px]" : "h-[300px] sm:h-[470px]",
+        compacto ? "h-[150px] sm:h-[300px]" : "h-[300px] sm:h-[470px]",
       )}
     >
       <div className="anim-rise absolute inset-0" style={{ animationDelay: ".1s" }}>
@@ -130,7 +130,7 @@ export function Mountains({ compacto = false }: { compacto?: boolean }) {
           preserveAspectRatio="xMidYMax slice"
           className={cn(
             "absolute inset-x-0 w-full",
-            compacto ? "bottom-[12px] h-[130px] sm:h-[190px]" : "bottom-[18px] h-[200px] sm:h-[300px]",
+            compacto ? "bottom-[10px] h-[100px] sm:h-[190px]" : "bottom-[18px] h-[200px] sm:h-[300px]",
           )}
         >
           <g fill="none" stroke="#140B10" strokeLinecap="round" strokeLinejoin="round">

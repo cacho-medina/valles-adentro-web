@@ -11,13 +11,13 @@ export function Cabecera() {
     <>
       <SiteHeader sinInscribirme />
 
-      <section className="bg-sky relative min-h-[640px] overflow-hidden sm:min-h-[760px] lg:min-h-[760px]">
+      <section className="bg-sky relative min-h-[520px] overflow-hidden sm:min-h-[760px] lg:min-h-[760px]">
         <Grain />
 
         {/* Sol con jugador */}
         <div
           aria-hidden="true"
-          className="px-sun absolute right-[-24px] bottom-[110px] h-[220px] w-[196px] sm:right-[4%] sm:bottom-[170px] sm:h-[270px] sm:w-[241px] lg:top-12 lg:bottom-auto lg:h-[400px] lg:w-[357px] xl:right-[8%]"
+          className="px-sun absolute right-[-16px] bottom-[24px] h-[140px] w-[125px] sm:right-[4%] sm:bottom-[170px] sm:h-[270px] sm:w-[241px] lg:top-12 lg:bottom-auto lg:h-[400px] lg:w-[357px] xl:right-[8%]"
         >
           <div className="anim-glow absolute -top-15 -left-25 size-[155%] rounded-full bg-[radial-gradient(circle,rgba(245,176,74,.55)_0%,rgba(240,138,36,.2)_40%,rgba(240,138,36,0)_66%)]" />
           <SunPlayer />
@@ -25,7 +25,7 @@ export function Cabecera() {
 
         <Mountains compacto />
 
-        <div className="relative z-[2] mx-auto max-w-[1360px] px-5 pt-12 sm:px-10 sm:pt-20 lg:pt-[90px]">
+        <div className="relative z-[2] mx-auto max-w-[1360px] px-5 pt-8 sm:px-10 sm:pt-20 lg:pt-[90px]">
           <div className="flex max-w-[960px] flex-col gap-5 sm:gap-6">
             <Link
               href="/"
