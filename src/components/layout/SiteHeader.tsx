@@ -13,7 +13,8 @@ import { Logo } from "./Logo";
 const linkNav =
   "text-[13px] font-semibold uppercase tracking-[.06em] text-cream/80 transition-colors hover:text-sand";
 
-export function SiteHeader() {
+/** `sinInscribirme` oculta el botón Inscribirme, para usarlo en la propia página de inscripción. */
+export function SiteHeader({ sinInscribirme = false }: { sinInscribirme?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -81,9 +82,11 @@ export function SiteHeader() {
               <WhatsApp className="size-4" />
               {principal.telefonoVisible}
             </a>
-            <ButtonLink href={RUTA_INSCRIPCION}>
-              Inscribirme <ArrowRight className="size-4" />
-            </ButtonLink>
+            {!sinInscribirme && (
+              <ButtonLink href={RUTA_INSCRIPCION}>
+                Inscribirme <ArrowRight className="size-4" />
+              </ButtonLink>
+            )}
           </div>
 
           {/* Móvil: hamburguesa */}
@@ -137,9 +140,11 @@ export function SiteHeader() {
         </ul>
 
         <div className="mt-auto flex flex-col gap-5">
-          <ButtonLink href={RUTA_INSCRIPCION} size="lg" onClick={cerrar} className="w-full">
-            Inscribirme <ArrowRight className="size-5" />
-          </ButtonLink>
+          {!sinInscribirme && (
+            <ButtonLink href={RUTA_INSCRIPCION} size="lg" onClick={cerrar} className="w-full">
+              Inscribirme <ArrowRight className="size-5" />
+            </ButtonLink>
+          )}
           <div className="flex flex-col gap-2">
             <span className="caps text-ink/70">Consultas por WhatsApp</span>
             <div className="flex flex-wrap gap-x-6 gap-y-2">

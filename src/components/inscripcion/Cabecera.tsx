@@ -8,7 +8,7 @@ import { torneo } from "@/content/torneo";
 export function Cabecera() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader sinInscribirme />
 
       <div className="bg-sky relative overflow-hidden px-5 pt-5 pb-16 sm:px-10 sm:pb-[70px]">
         {/* Collage decorativo */}
