@@ -80,7 +80,15 @@ export function SiteFooter() {
             {torneo.nombre} · {torneo.subtitulo}
           </span>
           <span>
-            {torneo.lugar.ciudad}, {torneo.lugar.provincia} · {torneo.lugar.region}
+            desarrollado por{" "}
+            <a
+              href="https://www.joaquinmedina.com.ar"
+              target="_blank"
+              rel="noopener"
+              className="text-sand hover:text-cream font-bold underline-offset-4 transition-colors hover:underline"
+            >
+              dev0
+            </a>
           </span>
         </div>
       </div>
