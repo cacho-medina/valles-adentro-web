@@ -9,7 +9,7 @@ export function Cabecera() {
     <>
       <SiteHeader sinInscribirme />
 
-      <section className="bg-sky relative min-h-[620px] overflow-hidden sm:min-h-[680px] lg:min-h-[620px]">
+      <section className="bg-sky relative min-h-[640px] overflow-hidden sm:min-h-[760px] lg:min-h-[760px]">
         <Grain />
 
         {/* Sol con jugador */}
@@ -24,7 +24,7 @@ export function Cabecera() {
         <Mountains compacto />
 
         <div className="relative z-[2] mx-auto max-w-[1360px] px-5 pt-12 sm:px-10 sm:pt-20 lg:pt-[90px]">
-          <div className="flex max-w-[760px] flex-col gap-5 sm:gap-6">
+          <div className="flex max-w-[960px] flex-col gap-5 sm:gap-6">
             <BrushLabel className="load-1 self-start text-lg sm:text-[22px]">
               {torneo.subtitulo}
             </BrushLabel>
