@@ -132,10 +132,10 @@ export function Wizard() {
     s.aviso ||
     (s.paso === 1
       ? s.fechas.length
-        ? `${s.fechas.length} ${s.fechas.length === 1 ? "fecha elegida" : "fechas elegidas"}`
+        ? `${s.fechas.length} ${s.fechas.length === 1 ? "fecha" : "fechas"}: ${fechasTexto}`
         : "Elegí una o más fechas"
       : s.paso === 2
-        ? categoriaTexto
+        ? `${fechasTexto} · ${categoria ? categoriaTexto : "elegí la categoría"}`
         : `Cargando jugador/a ${s.activo + 1}`);
   const puedeVolver = s.paso > 1 && s.paso < 4;
 
@@ -181,36 +181,35 @@ export function Wizard() {
 
       {s.paso < 4 && (
         <div className="border-cream/10 bg-ink/90 sticky bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-5 py-3 sm:px-10 sm:py-4">
-            <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-              {puedeVolver && (
-                <Button
-                  variant="ghost"
-                  onClick={() => dispatch({ tipo: "atras" })}
-                  className="px-2 sm:px-3"
-                >
-                  <ArrowLeft className="size-4" />
-                  <span className="hidden sm:inline">Atrás</span>
-                  <span className="sr-only sm:hidden">Atrás</span>
-                </Button>
-              )}
-              <span
-                id="wizard-ayuda"
-                role="status"
-                className={cn(
-                  "truncate text-sm font-semibold",
-                  s.aviso ? "text-[#FF9C6E]" : "text-dust",
-                )}
+          {/* Móvil: el resumen va en su propia línea arriba de los botones para que no se corte. */}
+          <div className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 sm:flex-nowrap sm:gap-5 sm:px-10 sm:py-4">
+            {puedeVolver && (
+              <Button
+                variant="ghost"
+                onClick={() => dispatch({ tipo: "atras" })}
+                className="order-2 px-2 sm:order-1 sm:px-3"
               >
-                {ayuda}
-              </span>
-            </div>
+                <ArrowLeft className="size-4" />
+                <span className="hidden sm:inline">Atrás</span>
+                <span className="sr-only sm:hidden">Atrás</span>
+              </Button>
+            )}
+            <span
+              id="wizard-ayuda"
+              role="status"
+              className={cn(
+                "order-1 basis-full text-sm leading-snug font-semibold sm:order-2 sm:min-w-0 sm:flex-1 sm:basis-auto sm:truncate",
+                s.aviso ? "text-[#FF9C6E]" : "text-dust",
+              )}
+            >
+              {ayuda}
+            </span>
             <Button
               size="lg"
               onClick={() => dispatch({ tipo: "siguiente" })}
               aria-describedby="wizard-ayuda"
               data-listo={listo}
-              className="shrink-0 px-5 text-[13px] sm:px-7 sm:text-[15px]"
+              className="order-3 flex-1 justify-center px-5 text-[13px] sm:flex-none sm:shrink-0 sm:px-7 sm:text-[15px]"
             >
               {etiquetaSiguiente} <ArrowRight className="size-4" />
             </Button>

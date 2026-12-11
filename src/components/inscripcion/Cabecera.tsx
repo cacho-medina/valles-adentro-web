@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowLeft } from "@/components/icons";
 import { Grain, Mountains, SunPlayer } from "@/components/landing/HeroArt";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BrushLabel } from "@/components/ui/BrushLabel";
@@ -25,6 +27,13 @@ export function Cabecera() {
 
         <div className="relative z-[2] mx-auto max-w-[1360px] px-5 pt-12 sm:px-10 sm:pt-20 lg:pt-[90px]">
           <div className="flex max-w-[960px] flex-col gap-5 sm:gap-6">
+            <Link
+              href="/"
+              className="load-1 border-cream/50 bg-ink/40 hover:border-cream text-cream inline-flex min-h-11 items-center gap-2 self-start rounded-full border-[1.5px] px-4 text-sm font-bold transition-colors"
+            >
+              <ArrowLeft className="size-4" />
+              Volver al inicio
+            </Link>
             <BrushLabel className="load-1 self-start text-lg sm:text-[22px]">
               {torneo.subtitulo}
             </BrushLabel>
