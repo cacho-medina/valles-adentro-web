@@ -15,16 +15,14 @@ import totem from "@/assets/img/valle/totem.webp";
 import cardones from "@/assets/img/valle/cardones.webp";
 import quebrada from "@/assets/img/valle/quebrada.webp";
 
-import parejaJugando from "@/assets/img/placeholders/pareja-jugando.webp";
-import canchaYokavil from "@/assets/img/placeholders/cancha-yokavil.webp";
-import canchaIllanes from "@/assets/img/placeholders/cancha-illanes.webp";
-import jugadorAccion from "@/assets/img/placeholders/jugador-accion.webp";
-import cab1 from "@/assets/img/placeholders/caballeros-1.webp";
-import cab2 from "@/assets/img/placeholders/caballeros-2.webp";
-import cab3 from "@/assets/img/placeholders/caballeros-3.webp";
-import dam1 from "@/assets/img/placeholders/damas-1.webp";
-import dam2 from "@/assets/img/placeholders/damas-2.webp";
-import dam3 from "@/assets/img/placeholders/damas-3.webp";
+import energiaDamas from "@/assets/img/fotos/energia-damas.webp";
+import sedeYokavil from "@/assets/img/fotos/sede-yokavil.webp";
+import sedeIllanes from "@/assets/img/fotos/sede-illanes.webp";
+import categoriasCancha from "@/assets/img/fotos/categorias-cancha.webp";
+import cab1 from "@/assets/img/fotos/caballeros-1.webp";
+import cab2 from "@/assets/img/fotos/caballeros-2.webp";
+import dam1 from "@/assets/img/fotos/damas-1.webp";
+import dam2 from "@/assets/img/fotos/damas-2.webp";
 import premioTrofeos from "@/assets/img/placeholders/premio-trofeos.webp";
 import premioRemeras from "@/assets/img/placeholders/premio-remeras.webp";
 import premioEfectivo from "@/assets/img/placeholders/premio-efectivo.webp";
@@ -82,7 +80,7 @@ export const torneo: Torneo = {
       nombreCorto: "Yokavil",
       direccion: null,
       mapsUrl: null,
-      foto: { src: canchaYokavil, alt: "Cancha del Complejo Yokavil", placeholder: true },
+      foto: { src: sedeYokavil, alt: "Cancha al aire libre del Complejo Yokavil, rodeada de árboles" },
     },
     {
       id: "illanes",
@@ -90,7 +88,7 @@ export const torneo: Torneo = {
       nombreCorto: "Illanes",
       direccion: null,
       mapsUrl: null,
-      foto: { src: canchaIllanes, alt: "Cancha de Illanes Pádel", placeholder: true },
+      foto: { src: sedeIllanes, alt: "Partido en la cancha techada de Illanes Pádel, con público mirando" },
     },
   ],
 
@@ -105,9 +103,8 @@ export const torneo: Torneo = {
         { id: "5ta", etiqueta: "5ta", descripcion: "Nivel avanzado" },
       ],
       fotos: [
-        { src: cab1, alt: "Jugador de la rama caballeros", placeholder: true },
-        { src: cab2, alt: "Jugador de la rama caballeros", placeholder: true },
-        { src: cab3, alt: "Jugador de la rama caballeros", placeholder: true },
+        { src: cab1, alt: "Jugador de caballeros devolviendo en la cancha de Illanes" },
+        { src: cab2, alt: "Jugadores de pádel posando juntos después de un torneo" },
       ],
     },
     {
@@ -120,9 +117,8 @@ export const torneo: Torneo = {
         { id: "6ta", etiqueta: "6ta", descripcion: "Intermedio-avanzado" },
       ],
       fotos: [
-        { src: dam1, alt: "Jugadora de la rama damas", placeholder: true },
-        { src: dam2, alt: "Jugadora de la rama damas", placeholder: true },
-        { src: dam3, alt: "Jugadora de la rama damas", placeholder: true },
+        { src: dam1, alt: "Jugadora de damas devolviendo de revés en la cancha de Yokavil" },
+        { src: dam2, alt: "Jugadora de damas en la red durante un partido nocturno" },
       ],
     },
   ],
@@ -165,11 +161,11 @@ export const torneo: Torneo = {
 
   fotos: {
     hero: { src: cardones, alt: "Cardones y cerros de los Valles Calchaquíes" },
-    energia: { src: parejaJugando, alt: "Pareja jugando pádel en el circuito", placeholder: true },
+    energia: { src: energiaDamas, alt: "Partido de damas en la cancha al aire libre de Yokavil" },
     categoriasDefault: {
-      src: jugadorAccion,
-      alt: "Jugador o jugadora en acción",
-      placeholder: true,
+      src: categoriasCancha,
+      alt: "Cancha de pádel al aire libre en Yokavil, con pinos y cielo despejado",
+      posicion: "50% 60%",
     },
     cardones: { src: cardones, alt: "Cardones y cerros de los Valles Calchaquíes" },
     quebrada: {
