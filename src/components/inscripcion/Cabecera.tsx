@@ -1,7 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft } from "@/components/icons";
-import { Logo } from "@/components/layout/Logo";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { BrushLabel } from "@/components/ui/BrushLabel";
 import { PadelBall } from "@/components/ui/PadelBall";
 import { TornPaper } from "@/components/ui/TornPaper";
@@ -10,31 +8,15 @@ import { torneo } from "@/content/torneo";
 export function Cabecera() {
   return (
     <>
-      <header className="border-cream/8 bg-ink/80 sticky top-0 z-60 border-b backdrop-blur-md">
-        <nav
-          aria-label="Principal"
-          className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-2.5 sm:px-10"
-        >
-          <Link href="/" aria-label="Valle Adentro, ir al inicio">
-            <Logo eager className="h-11 sm:h-[52px]" />
-          </Link>
-          <Link
-            href="/"
-            className="border-cream/50 bg-ink/50 hover:border-cream inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-4 text-sm font-bold transition-colors"
-          >
-            <ArrowLeft className="size-4" />
-            Volver
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
-      <div className="relative overflow-hidden bg-[linear-gradient(180deg,#140B10_0%,#24111C_35%,#4A1A2C_62%,#8E2E2A_84%,#D2551E_100%)] px-5 pt-5 pb-16 sm:px-10 sm:pb-[70px]">
+      <div className="bg-sky relative overflow-hidden px-5 pt-5 pb-16 sm:px-10 sm:pb-[70px]">
         {/* Collage decorativo */}
         <div
           aria-hidden="true"
           className="absolute top-2.5 -right-[30%] h-[300px] w-[110%] -rotate-10 opacity-60 sm:-right-[6%] sm:h-[420px] sm:w-[58%] sm:opacity-100"
         >
-          <div className="absolute top-2.5 right-[24%] size-[130px] rounded-full bg-[radial-gradient(circle_at_38%_34%,#FFD27A,#F7931E_55%,#D2551E)] shadow-[0_0_120px_rgba(245,176,74,.55)] sm:size-[190px]" />
+          <div className="absolute top-2.5 right-[24%] size-[130px] rounded-full bg-[radial-gradient(circle_at_42%_38%,#FFE0A0,#F7A13A_45%,#D2551E)] shadow-[0_0_120px_rgba(245,176,74,.55)] sm:size-[190px]" />
           <PadelBall className="absolute top-[90px] right-[20%] size-[26px] animate-[bounce_1.4s_ease-in-out_infinite] sm:top-[120px] sm:size-[34px]" />
           <TornPaper
             seed={41}
@@ -65,7 +47,7 @@ export function Cabecera() {
           />
         </div>
 
-        <div className="relative z-[2] mx-auto mt-6 flex max-w-[1180px] flex-col gap-3.5 sm:mt-8">
+        <div className="relative z-[2] mx-auto mt-6 flex max-w-[1360px] flex-col gap-3.5 sm:mt-8">
           <BrushLabel className="load-1 self-start text-lg sm:text-xl">
             {torneo.subtitulo}
           </BrushLabel>

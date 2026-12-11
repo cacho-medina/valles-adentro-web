@@ -143,7 +143,7 @@ export function Wizard() {
     <div ref={raiz} className="scroll-mt-20">
       <Stepper paso={s.paso} irA={(paso) => dispatch({ tipo: "irA", paso })} />
 
-      <div className="mx-auto max-w-[1180px] px-4 pt-10 pb-32 sm:px-6 sm:pt-12">
+      <div className="mx-auto max-w-[1360px] px-5 pt-10 pb-32 sm:px-10 sm:pt-12">
         {s.paso === 1 && (
           <PasoFechas
             fechas={s.fechas}
@@ -181,7 +181,7 @@ export function Wizard() {
 
       {s.paso < 4 && (
         <div className="border-cream/10 bg-ink/90 sticky bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-          <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
+          <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-5 py-3 sm:px-10 sm:py-4">
             <div className="flex min-w-0 items-center gap-3 sm:gap-5">
               {puedeVolver && (
                 <Button
