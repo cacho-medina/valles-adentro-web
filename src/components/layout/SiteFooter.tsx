@@ -71,7 +71,7 @@ export function SiteFooter() {
         </div>
         {/* El tamaño sale del ancho real del contenedor (no de la ventana): nunca se recorta */}
         <div className="[container-type:inline-size]">
-          <Reveal className="h-display text-sunset text-[10cqi] leading-[.86] whitespace-nowrap">
+          <Reveal className="h-display text-sunset text-[10.9cqi] leading-[.86] whitespace-nowrap">
             <span aria-hidden="true">{torneo.nombre}</span>
           </Reveal>
         </div>
