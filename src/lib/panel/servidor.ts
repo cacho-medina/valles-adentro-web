@@ -7,6 +7,7 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import type { Inscripcion } from "@/lib/inscripcion/schema";
+import { leerCuadros, leerRanking, type CuadrosPublicos, type RankingPublico } from "./en-juego";
 import { leerEstadoPanel, respuestaInscripcion, type EstadoPanel } from "./estado";
 
 export const TAG_PANEL = "panel-torneo";
@@ -29,6 +30,34 @@ export async function obtenerEstadoPanel(): Promise<EstadoPanel | null> {
   } catch {
     return null;
   }
+}
+
+async function pedir<T>(ruta: string, leer: (json: unknown) => T | null): Promise<T | null> {
+  const base = urlPanel();
+  if (!base) return null;
+  try {
+    const res = await fetch(`${base}${ruta}`, { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return null;
+    return leer(await res.json());
+  } catch {
+    return null;
+  }
+}
+
+/** Cuadros publicados con zonas, posiciones y llave. null si el panel no responde. */
+export async function obtenerCuadros(): Promise<CuadrosPublicos | null> {
+  "use cache";
+  cacheTag(TAG_PANEL);
+  cacheLife("minutes");
+  return pedir("/api/public/cuadros", leerCuadros);
+}
+
+/** Ranking del circuito por categoría. null si el panel no responde. */
+export async function obtenerRanking(): Promise<RankingPublico | null> {
+  "use cache";
+  cacheTag(TAG_PANEL);
+  cacheLife("minutes");
+  return pedir("/api/public/ranking", leerRanking);
 }
 
 export type ResultadoEnvio =

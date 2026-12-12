@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RUTA_INSCRIPCION } from "@/content/navegacion";
@@ -67,6 +68,14 @@ export function SiteFooter() {
             <ButtonLink href={RUTA_INSCRIPCION} className="min-h-[52px] px-6 text-sm">
               Inscribirme
             </ButtonLink>
+            <div className="text-dust mt-2 flex gap-5 text-[15px]">
+              <Link href="/cuadros" className="hover:text-sand">
+                Cuadros
+              </Link>
+              <Link href="/ranking" className="hover:text-sand">
+                Ranking
+              </Link>
+            </div>
           </div>
         </div>
         <Reveal className="h-display text-sunset text-[9.4vw] leading-[.82] whitespace-nowrap">

@@ -88,3 +88,72 @@ describe("respuesta de la inscripción", () => {
     expect(textoYaInscripto(["Ana", "Bea"], [1, 2], [])).toMatch(/^Ana y Bea ya están anotados/);
   });
 });
+
+describe("cuadros y ranking del panel", () => {
+  const partido = {
+    id: 1,
+    pareja1: "Pérez / Gómez",
+    pareja2: "Ruiz / Paz",
+    ganador: 1,
+    resultado: "6-3 6-4",
+    horario: "2027-01-09T23:30:00.000Z",
+    cancha: "Yokavil · Cancha 1",
+  };
+  const cuadros = {
+    fechas: [{ id: "ene", numero: "01", mes: "Enero" }],
+    cuadros: [
+      {
+        id: 3,
+        fechaId: "ene",
+        categoriaId: "caballeros-6ta",
+        rama: "caballeros",
+        categoria: "6ta",
+        estado: "en_juego",
+        formato: "zonas_y_llave",
+        clasifican: 2,
+        zonas: [
+          {
+            nombre: "A",
+            posiciones: [{ pareja: "Pérez / Gómez", jugados: 1, ganados: 1, sets: 2, games: 5 }],
+            partidos: [partido],
+          },
+        ],
+        llave: [{ ronda: "final", texto: "Final", partidos: [{ ...partido, libre: false }] }],
+      },
+    ],
+  };
+
+  it("acepta la respuesta del panel", async () => {
+    const { leerCuadros, leerRanking } = await import("@/lib/panel/en-juego");
+    expect(leerCuadros(cuadros)?.cuadros[0]?.zonas[0]?.partidos[0]?.resultado).toBe("6-3 6-4");
+    expect(
+      leerRanking({
+        fechas: cuadros.fechas,
+        categorias: [
+          {
+            categoriaId: "caballeros-6ta",
+            rama: "caballeros",
+            categoria: "6ta",
+            jugadores: [
+              {
+                posicion: 1,
+                nombre: "Juan Pérez",
+                total: 100,
+                porFecha: { ene: { puntos: 100, instancia: "campeon" } },
+              },
+            ],
+          },
+        ],
+      })?.categorias[0]?.jugadores[0]?.total,
+    ).toBe(100);
+  });
+
+  it("descarta una respuesta rota y tolera un horario raro", async () => {
+    const { leerCuadros, leerRanking } = await import("@/lib/panel/en-juego");
+    expect(leerCuadros({ cuadros: "x" })).toBeNull();
+    expect(leerRanking(null)).toBeNull();
+    const raro = structuredClone(cuadros);
+    raro.cuadros[0]!.zonas[0]!.partidos[0]!.horario = "mañana";
+    expect(leerCuadros(raro)?.cuadros[0]?.zonas[0]?.partidos[0]?.horario).toBeNull();
+  });
+});
