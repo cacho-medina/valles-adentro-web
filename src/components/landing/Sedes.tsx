@@ -4,12 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { torneo } from "@/content/torneo";
+import type { Sede } from "@/content/types";
 import { orConfirmar } from "@/lib/placeholders";
 import { cn } from "@/lib/cn";
 
-export function Sedes() {
+export function Sedes({ sedes = torneo.sedes }: { sedes?: Sede[] }) {
   const [activa, setActiva] = useState(0);
-  const sede = torneo.sedes[activa];
+  const sede = sedes[activa];
 
   return (
     <section id="sedes" className="bg-ink px-5 py-20 sm:px-10 sm:pt-28 sm:pb-32">
@@ -28,7 +29,7 @@ export function Sedes() {
             aria-label="Elegí la sede"
             className="border-cream/40 flex gap-1.5 rounded-full border-[1.5px] p-1.5"
           >
-            {torneo.sedes.map((s, i) => (
+            {sedes.map((s, i) => (
               <button
                 key={s.id}
                 type="button"
@@ -46,7 +47,7 @@ export function Sedes() {
         </Reveal>
 
         <div className="relative h-[520px] overflow-hidden rounded-[28px] bg-[#2A1420] sm:h-[640px]">
-          {torneo.sedes.map((s, i) => (
+          {sedes.map((s, i) => (
             <Image
               key={s.id}
               src={s.foto.src}
@@ -93,7 +94,7 @@ export function Sedes() {
               {sede.nombreCorto}
             </span>
             <div className="hidden gap-3 sm:flex">
-              {torneo.sedes.map((s, i) => (
+              {sedes.map((s, i) => (
                 <button
                   key={s.id}
                   type="button"

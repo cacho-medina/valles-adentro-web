@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cabecera } from "@/components/inscripcion/Cabecera";
 import { Wizard } from "@/components/inscripcion/Wizard";
+import { torneo } from "@/content/torneo";
+import { obtenerEstadoPanel } from "@/lib/panel/servidor";
 
 const descripcion =
   "Inscribí a tu pareja en el circuito: elegí fechas y categoría, cargá los datos y mirá cómo pagar.";
@@ -31,11 +33,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function InscripcionPage() {
+export default async function InscripcionPage() {
+  // Datos de pago, inscripciones abiertas y cupos: del panel si responde.
+  const vivo = await obtenerEstadoPanel();
   return (
     <main id="contenido" className="bg-ink min-h-dvh">
       <Cabecera />
-      <Wizard />
+      <Wizard
+        pago={vivo?.pago ?? torneo.pago}
+        abiertas={vivo?.inscripcionesAbiertas ?? true}
+        llenos={vivo?.llenos ?? []}
+      />
     </main>
   );
 }

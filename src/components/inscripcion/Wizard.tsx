@@ -4,8 +4,13 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { torneo } from "@/content/torneo";
-import type { FechaId } from "@/content/types";
+import type { DatosPago, FechaId } from "@/content/types";
 import { inscripcionSchema } from "@/lib/inscripcion/schema";
+import {
+  leerResultado,
+  textoYaInscripto,
+  type ResultadoInscripcion,
+} from "@/lib/inscripcion/respuesta";
 import { mensajeInscripcion } from "@/lib/inscripcion/whatsapp";
 import { cn } from "@/lib/cn";
 import { estadoInicial, jugadorValido, reducer, type Estado } from "./estado";
@@ -13,6 +18,7 @@ import { ModalConfirmacion } from "./ModalConfirmacion";
 import { PasoCategoria } from "./PasoCategoria";
 import { PasoFechas } from "./PasoFechas";
 import { PasoPago } from "./PasoPago";
+import { InscripcionesCerradas } from "./InscripcionesCerradas";
 import { PasoPareja } from "./PasoPareja";
 import { Stepper } from "./Stepper";
 
@@ -23,12 +29,23 @@ function fechaDeUrl(valor: string | null): FechaId[] {
   return valor && (IDS as string[]).includes(valor) ? [valor as FechaId] : [];
 }
 
-export function Wizard() {
+export function Wizard({
+  pago = torneo.pago,
+  abiertas = true,
+  llenos = [],
+}: {
+  /** Datos de pago (del panel si está conectado). */
+  pago?: DatosPago;
+  abiertas?: boolean;
+  /** Claves `fecha:rama-nivel` sin cupo. */
+  llenos?: string[];
+}) {
   // Se renderiza sin depender de la URL para que el formulario salga en el HTML estático;
   // la fecha de ?fecha= y el borrador guardado se aplican al montar.
   const [s, dispatch] = useReducer(reducer, [], estadoInicial);
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState("");
+  const [resultado, setResultado] = useState<ResultadoInscripcion | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
   const primerRender = useRef(true);
 
@@ -91,7 +108,10 @@ export function Wizard() {
     comentarios: s.comentarios,
   };
   const valida = inscripcionSchema.safeParse(payload);
-  const mensaje = valida.success ? mensajeInscripcion(valida.data, torneo) : "";
+  const enEspera = resultado?.estado === "en_espera";
+  const mensaje = valida.success ? mensajeInscripcion(valida.data, torneo, { enEspera }) : "";
+  const mesesDe = (ids: string[]) =>
+    torneo.fechas.filter((f) => ids.includes(f.id)).map((f) => f.mes);
 
   const confirmar = async () => {
     if (!valida.success) {
@@ -106,7 +126,20 @@ export function Wizard() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+      const cuerpo: unknown = await res.json().catch(() => null);
+      if (res.status === 409) {
+        const c = (cuerpo ?? {}) as { jugadores?: number[]; fechas?: string[] };
+        setErrorEnvio(textoYaInscripto([n1, n2], c.jugadores ?? [], mesesDe(c.fechas ?? [])));
+        return;
+      }
+      if (res.status === 403) {
+        setErrorEnvio(
+          "Las inscripciones están cerradas. Escribile a la organización por WhatsApp.",
+        );
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
+      setResultado(leerResultado(cuerpo));
       dispatch({ tipo: "confirmado" });
     } catch {
       setErrorEnvio("No pudimos registrar la inscripción. Revisá tu conexión y probá de nuevo.");
@@ -139,6 +172,8 @@ export function Wizard() {
         : `Cargando jugador/a ${s.activo + 1}`);
   const puedeVolver = s.paso > 1 && s.paso < 4;
 
+  if (!abiertas) return <InscripcionesCerradas />;
+
   return (
     <div ref={raiz} className="scroll-mt-20">
       <Stepper paso={s.paso} irA={(paso) => dispatch({ tipo: "irA", paso })} />
@@ -155,6 +190,8 @@ export function Wizard() {
           <PasoCategoria
             rama={s.rama}
             nivel={s.nivel}
+            fechas={s.fechas}
+            llenos={llenos}
             elegirRama={(rama) => dispatch({ tipo: "rama", rama })}
             elegirNivel={(nivel) => dispatch({ tipo: "nivel", nivel })}
           />
@@ -174,6 +211,9 @@ export function Wizard() {
             fechasTexto={fechasTexto}
             cantidadFechas={s.fechas.length}
             mensaje={mensaje}
+            pago={pago}
+            resultado={resultado}
+            mesesSinCupo={mesesDe(resultado?.fechasSinCupo ?? [])}
             editar={() => dispatch({ tipo: "irA", paso: 3 })}
           />
         )}

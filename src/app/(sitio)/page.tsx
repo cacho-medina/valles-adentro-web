@@ -10,27 +10,32 @@ import { Premios } from "@/components/landing/Premios";
 import { Sedes } from "@/components/landing/Sedes";
 import { Marquee } from "@/components/ui/Marquee";
 import { torneo } from "@/content/torneo";
+import { aplicarPanel } from "@/content/torneo-vivo";
+import { obtenerEstadoPanel } from "@/lib/panel/servidor";
 
-const CINTA = [
-  "Inscripciones abiertas",
+const cinta = (abiertas: boolean) => [
+  abiertas ? "Inscripciones abiertas" : "Inscripciones cerradas",
   torneo.fechas.map((f) => f.mes).join(" · "),
   `${torneo.lugar.ciudad}, ${torneo.lugar.provincia}`,
   `${torneo.fechas.length} torneos, 1 temporada`,
 ];
 
-export default function Home() {
+export default async function Home() {
+  // Precio, datos de pago y direcciones salen del panel; si no responde, de `torneo.ts`.
+  const vivo = await obtenerEstadoPanel();
+  const t = aplicarPanel(torneo, vivo);
   return (
     <>
-      <DatosEstructurados />
+      <DatosEstructurados precio={t.pago.precioPorFecha} />
       <Hero />
-      <Marquee items={CINTA} />
+      <Marquee items={cinta(vivo?.inscripcionesAbiertas ?? true)} />
       <Manifiesto />
       <Energia />
       <Fechas />
-      <Sedes />
+      <Sedes sedes={t.sedes} />
       <Categorias />
       <Premios />
-      <Pagos />
+      <Pagos precio={t.pago.precioPorFecha} />
       <CtaFinal />
     </>
   );

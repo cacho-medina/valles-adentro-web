@@ -4,7 +4,10 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { CopyField } from "@/components/ui/CopyField";
 import { PadelBall } from "@/components/ui/PadelBall";
 import { torneo } from "@/content/torneo";
+import type { DatosPago } from "@/content/types";
 import { formatARS } from "@/lib/format";
+import type { ResultadoInscripcion } from "@/lib/inscripcion/respuesta";
+import { unirConY } from "@/lib/inscripcion/respuesta";
 import { calcularTotal } from "@/lib/inscripcion/total";
 import { urlWhatsapp } from "@/lib/inscripcion/whatsapp";
 import { datosPagoFaltantes } from "@/lib/placeholders";
@@ -18,6 +21,9 @@ export function PasoPago({
   cantidadFechas,
   mensaje,
   editar,
+  pago = torneo.pago,
+  resultado = null,
+  mesesSinCupo = [],
 }: {
   pareja: string;
   categoria: string;
@@ -25,8 +31,12 @@ export function PasoPago({
   cantidadFechas: number;
   mensaje: string;
   editar: () => void;
+  pago?: DatosPago;
+  /** null si no se sabe (por ejemplo, después de recargar la página). */
+  resultado?: ResultadoInscripcion | null;
+  mesesSinCupo?: string[];
 }) {
-  const { pago } = torneo;
+  const enEspera = resultado?.estado === "en_espera";
   const total = calcularTotal(pago.precioPorFecha, cantidadFechas);
   const faltan = datosPagoFaltantes(pago);
 
@@ -48,21 +58,49 @@ export function PasoPago({
           tabIndex={-1}
           className="h-display text-[clamp(2.4rem,7vw,3.75rem)] leading-[.95] outline-none"
         >
-          ¡Gracias por
-          <br />
-          <span className="text-sunset">inscribirse!</span>
+          {enEspera ? (
+            <>
+              Quedaron en
+              <br />
+              <span className="text-sunset">lista de espera</span>
+            </>
+          ) : (
+            <>
+              ¡Gracias por
+              <br />
+              <span className="text-sunset">inscribirse!</span>
+            </>
+          )}
         </h2>
         <BrushLabel tone="orange" className="text-xl sm:text-2xl">
           Nos vemos en el valle
         </BrushLabel>
-        <p className="text-dust max-w-[620px] text-base leading-relaxed">
-          {pareja}, ya casi están adentro. Solo falta el pago: transfieran la inscripción y manden
-          el comprobante a la organización para confirmar su lugar en{" "}
-          <strong className="text-cream">{categoria}</strong> ({fechasTexto}).
-        </p>
+        {enEspera ? (
+          <p className="text-dust max-w-[620px] text-base leading-relaxed">
+            {pareja}: en {unirConY(mesesSinCupo)} ya no quedan lugares en{" "}
+            <strong className="text-cream">{categoria}</strong>. No transfieran todavía: si se
+            libera un lugar, la organización les escribe para confirmar.
+          </p>
+        ) : (
+          <p className="text-dust max-w-[620px] text-base leading-relaxed">
+            {pareja}, ya casi están adentro. Solo falta el pago: transfieran la inscripción y manden
+            el comprobante a la organización para confirmar su lugar en{" "}
+            <strong className="text-cream">{categoria}</strong> ({fechasTexto}).
+          </p>
+        )}
       </div>
 
-      {faltan.length > 0 && (
+      {resultado && !resultado.guardada && !enEspera && (
+        <div
+          role="note"
+          className="border-teal/50 bg-teal/10 rounded-2xl border px-5 py-4 text-[15px] leading-relaxed"
+        >
+          <strong className="text-teal">Importante:</strong> mandá el mensaje de WhatsApp, porque
+          con ese mensaje la organización registra la inscripción.
+        </div>
+      )}
+
+      {!enEspera && faltan.length > 0 && (
         <div
           role="note"
           className="border-sand/50 bg-sand/10 rounded-2xl border px-5 py-4 text-[15px] leading-relaxed"
@@ -73,46 +111,68 @@ export function PasoPago({
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="bg-cream text-ink flex flex-col gap-2 rounded-[26px] p-6 sm:p-8">
-          <div className="mb-2 flex flex-wrap items-start justify-between gap-4">
-            <BrushLabel tone="orange" className="text-lg">
-              Datos para transferir
+        {enEspera ? (
+          <div className="bg-cream text-ink flex flex-col gap-3 rounded-[26px] p-6 sm:p-8">
+            <BrushLabel tone="orange" className="self-start text-lg">
+              Lista de espera
             </BrushLabel>
-            <div className="flex flex-col items-end">
-              <span className="caps text-[#5A4636]">Monto</span>
-              <span className="h-display text-3xl">
-                {total === null ? "A confirmar" : formatARS(total)}
-              </span>
-              <span className="text-xs text-[#5A4636]">
-                por pareja · {cantidadFechas} {cantidadFechas === 1 ? "fecha" : "fechas"}
-              </span>
+            <p className="text-[15px] leading-relaxed text-[#5A4636]">
+              La organización ya tiene sus datos. El orden de la lista es el de llegada: si una
+              pareja se baja, les avisan por WhatsApp con los datos para transferir.
+            </p>
+          </div>
+        ) : (
+          <div className="bg-cream text-ink flex flex-col gap-2 rounded-[26px] p-6 sm:p-8">
+            <div className="mb-2 flex flex-wrap items-start justify-between gap-4">
+              <BrushLabel tone="orange" className="text-lg">
+                Datos para transferir
+              </BrushLabel>
+              <div className="flex flex-col items-end">
+                <span className="caps text-[#5A4636]">Monto</span>
+                <span className="h-display text-3xl">
+                  {total === null ? "A confirmar" : formatARS(total)}
+                </span>
+                <span className="text-xs text-[#5A4636]">
+                  por pareja · {cantidadFechas} {cantidadFechas === 1 ? "fecha" : "fechas"}
+                </span>
+              </div>
+            </div>
+            <div className="[&>div]:border-ink/12 [&_span.caps]:text-[#5A4636]">
+              <CopyField tono="claro" label="Alias" value={pago.alias} />
+              <CopyField tono="claro" label="CBU / CVU" value={pago.cbu} />
+              <CopyField tono="claro" label="Titular" value={pago.titular} copiable={false} />
+              <CopyField
+                tono="claro"
+                label="Banco"
+                value={pago.banco}
+                copiable={false}
+                className="border-b-0"
+              />
             </div>
           </div>
-          <div className="[&>div]:border-ink/12 [&_span.caps]:text-[#5A4636]">
-            <CopyField tono="claro" label="Alias" value={pago.alias} />
-            <CopyField tono="claro" label="CBU / CVU" value={pago.cbu} />
-            <CopyField tono="claro" label="Titular" value={pago.titular} copiable={false} />
-            <CopyField
-              tono="claro"
-              label="Banco"
-              value={pago.banco}
-              copiable={false}
-              className="border-b-0"
-            />
-          </div>
-        </div>
+        )}
 
         <div className="border-cream/10 bg-plum flex flex-col gap-5 rounded-[26px] border p-6 sm:p-8">
           <span className="h-display text-2xl">Cómo seguir</span>
           <ol className="flex flex-col gap-3.5">
-            {[
-              ["Transferí el monto", "a la cuenta indicada."],
-              ["Guardá el comprobante", "(captura o PDF)."],
-              [
-                "Mandalo por WhatsApp",
-                "a la organización. El mensaje ya va con los datos de la pareja; solo adjuntá el comprobante.",
-              ],
-            ].map(([t, d], i) => (
+            {(enEspera
+              ? [
+                  [
+                    "Mandá el mensaje",
+                    "por WhatsApp a la organización, para que los tenga en cuenta.",
+                  ],
+                  ["Esperá el aviso", "si se libera un lugar."],
+                  ["Recién ahí transferí", "y mandá el comprobante."],
+                ]
+              : [
+                  ["Transferí el monto", "a la cuenta indicada."],
+                  ["Guardá el comprobante", "(captura o PDF)."],
+                  [
+                    "Mandalo por WhatsApp",
+                    "a la organización. El mensaje ya va con los datos de la pareja; solo adjuntá el comprobante.",
+                  ],
+                ]
+            ).map(([t, d], i) => (
               <li key={t} className="flex gap-3.5">
                 <span className="h-display bg-orange text-ink grid size-8 shrink-0 place-items-center rounded-full text-sm">
                   {i + 1}
@@ -141,7 +201,9 @@ export function PasoPago({
             ))}
           </div>
           <p className="text-mute text-sm">
-            Tu lugar queda confirmado cuando la organización recibe el comprobante.
+            {enEspera
+              ? "Están en la lista: no hace falta mandar comprobante hasta que les confirmen el lugar."
+              : "Tu lugar queda confirmado cuando la organización recibe el comprobante."}
           </p>
         </div>
       </div>

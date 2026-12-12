@@ -1,17 +1,23 @@
 import { Racket } from "@/components/icons";
 import { torneo } from "@/content/torneo";
-import type { Rama } from "@/content/types";
+import type { FechaId, Rama } from "@/content/types";
+import { claveCupo } from "@/lib/panel/estado";
 import { cn } from "@/lib/cn";
 import { EncabezadoPaso, Marca } from "./Opcion";
 
 export function PasoCategoria({
   rama,
   nivel,
+  fechas = [],
+  llenos = [],
   elegirRama,
   elegirNivel,
 }: {
   rama: Rama | null;
   nivel: string | null;
+  /** Fechas elegidas en el paso 1, para avisar si alguna no tiene cupo. */
+  fechas?: FechaId[];
+  llenos?: string[];
   elegirRama: (r: Rama) => void;
   elegirNivel: (n: string) => void;
 }) {
@@ -77,6 +83,12 @@ export function PasoCategoria({
           >
             {categoria.niveles.map((n) => {
               const on = nivel === n.id;
+              const sinCupo = torneo.fechas
+                .filter(
+                  (f) =>
+                    fechas.includes(f.id) && llenos.includes(claveCupo(f.id, categoria.rama, n.id)),
+                )
+                .map((f) => f.mes);
               return (
                 <button
                   key={n.id}
@@ -97,6 +109,11 @@ export function PasoCategoria({
                       {n.etiqueta}
                     </span>
                     <span className="text-dust text-[13px]">{n.descripcion}</span>
+                    {sinCupo.length > 0 && (
+                      <span className="mt-1 text-[12px] font-bold text-[#FF9C6E]">
+                        Cupo lleno en {sinCupo.join(", ")}: lista de espera
+                      </span>
+                    )}
                   </span>
                   <span aria-hidden="true" className="shrink-0 md:self-end">
                     <Marca on={on} color={damas ? "teal" : "orange"} />
