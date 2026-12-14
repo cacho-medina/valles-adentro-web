@@ -21,8 +21,12 @@ const PASOS = [
 const ANILLO =
   `${torneo.nombre} • ${torneo.subtitulo} • ${torneo.lugar.ciudad} • ${torneo.lugar.provincia} •`.toUpperCase();
 
-export function Pagos() {
-  const precio = torneo.pago.precioPorFecha;
+export function Pagos({
+  precio = torneo.pago.precioPorFecha,
+}: {
+  /** Pesos. Viene del panel cuando está conectado. */
+  precio?: number | null;
+}) {
   return (
     <section id="pagos" className="bg-ink relative overflow-hidden px-5 py-20 sm:px-10 sm:py-28">
       <div

@@ -2,7 +2,12 @@ import { SITE_URL } from "@/content/sitio";
 import { torneo } from "@/content/torneo";
 
 /** JSON-LD: un SportsEvent por fecha del circuito, para buscadores. */
-export function DatosEstructurados() {
+export function DatosEstructurados({
+  precio = torneo.pago.precioPorFecha,
+}: {
+  /** Pesos. Viene del panel cuando está conectado. */
+  precio?: number | null;
+}) {
   const lugar = {
     "@type": "Place",
     name: `${torneo.lugar.ciudad}, ${torneo.lugar.provincia}`,
@@ -29,10 +34,10 @@ export function DatosEstructurados() {
     organizer: organizador,
     image: [`${SITE_URL}/opengraph-image.jpg`],
     url: `${SITE_URL}/inscripcion?fecha=${f.id}`,
-    ...(torneo.pago.precioPorFecha !== null && {
+    ...(precio !== null && {
       offers: {
         "@type": "Offer",
-        price: torneo.pago.precioPorFecha,
+        price: precio,
         priceCurrency: "ARS",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/inscripcion?fecha=${f.id}`,

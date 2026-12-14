@@ -2,7 +2,11 @@ import type { Torneo } from "@/content/types";
 import type { Inscripcion } from "./schema";
 
 /** Mensaje que la pareja envía a la organización junto con el comprobante. */
-export function mensajeInscripcion(ins: Inscripcion, torneo: Torneo): string {
+export function mensajeInscripcion(
+  ins: Inscripcion,
+  torneo: Torneo,
+  opciones: { enEspera?: boolean } = {},
+): string {
   const [j1, j2] = ins.jugadores;
   const categoria = torneo.categorias.find((c) => c.rama === ins.rama);
   const nivel = categoria?.niveles.find((n) => n.id === ins.nivel)?.etiqueta ?? ins.nivel;
@@ -12,7 +16,9 @@ export function mensajeInscripcion(ins: Inscripcion, torneo: Torneo): string {
     .join(", ");
 
   const lineas = [
-    `¡Hola! Les envío el comprobante de inscripción a ${torneo.nombre} – ${torneo.subtitulo}.`,
+    opciones.enEspera
+      ? `¡Hola! Nos anotamos en ${torneo.nombre} – ${torneo.subtitulo} y quedamos en lista de espera.`
+      : `¡Hola! Les envío el comprobante de inscripción a ${torneo.nombre} – ${torneo.subtitulo}.`,
     `Pareja: ${j1.nombre} / ${j2.nombre}`,
     `Categoría: ${categoria?.nombre ?? ins.rama} ${nivel}`,
     `Fechas: ${meses}`,
