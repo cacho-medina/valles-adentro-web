@@ -90,3 +90,13 @@ export interface Torneo {
     quebrada: Foto;
   };
 }
+
+export interface Auspiciante {
+  nombre: string;
+  /** Logo importado de `src/assets/img/auspiciantes`. null = muestra el nombre */
+  logo: StaticImageData | null;
+  /** Sitio o red de la marca; null = sin link */
+  url: string | null;
+  /** true mientras sea un lugar de reserva */
+  placeholder?: boolean;
+}

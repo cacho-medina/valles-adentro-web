@@ -1,3 +1,4 @@
+import { Auspiciantes } from "@/components/landing/Auspiciantes";
 import { DatosEstructurados } from "@/components/landing/DatosEstructurados";
 import { Categorias } from "@/components/landing/Categorias";
 import { CtaFinal } from "@/components/landing/CtaFinal";
@@ -35,6 +36,7 @@ export default async function Home() {
       <Sedes sedes={t.sedes} />
       <Categorias />
       <Premios />
+      <Auspiciantes />
       <Pagos precio={t.pago.precioPorFecha} />
       <CtaFinal />
     </>
