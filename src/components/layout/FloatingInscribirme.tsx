@@ -56,10 +56,12 @@ export function FloatingInscribirme({ umbral = 520 }: { umbral?: number }) {
           : "pointer-events-none translate-y-6 scale-75 opacity-0",
       )}
     >
-      {/* Etiqueta: siempre visible en móvil, se despliega al pasar el mouse en escritorio */}
+      {/* Etiqueta: solo en escritorio, se despliega al pasar el mouse.
+          En celular no se muestra, para que la pelota sola no tape títulos ni texto. */}
       <span
+        aria-hidden="true"
         className={cn(
-          "brush bg-cream text-ink mr-[-10px] py-1 pr-6 pl-4 text-lg shadow-lg",
+          "brush bg-cream text-ink mr-[-10px] hidden py-1 pr-6 pl-4 text-lg shadow-lg pointer-fine:inline-block",
           "ease-out-soft transition-[opacity,translate] duration-300",
           "pointer-fine:translate-x-3 pointer-fine:opacity-0 pointer-fine:group-hover:translate-x-0 pointer-fine:group-hover:opacity-100",
           "pointer-fine:group-focus-visible:translate-x-0 pointer-fine:group-focus-visible:opacity-100",
@@ -68,7 +70,7 @@ export function FloatingInscribirme({ umbral = 520 }: { umbral?: number }) {
         ¡Inscribite!
       </span>
 
-      <span className="relative grid size-16 place-items-center sm:size-[72px]">
+      <span className="relative grid size-14 place-items-center pointer-fine:size-[72px]">
         {/* Halo que late */}
         <span
           aria-hidden="true"
