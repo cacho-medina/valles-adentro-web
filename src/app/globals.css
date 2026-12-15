@@ -414,6 +414,21 @@
   }
 }
 
+/*
+ * En celular los bloques van en una sola columna y algunos son altos (Premios, Categorías).
+ * Con rangos en % un bloque alto seguía a medio aparecer (lavado y corrido) aun con todo
+ * a la vista. Acá termina de aparecer en los primeros 240px de entrada, sin escalonar.
+ */
+@media (max-width: 639px) {
+  @supports (animation-timeline: view()) {
+    [data-reveal],
+    [data-reveal][data-stagger="1"],
+    [data-reveal][data-stagger="2"] {
+      animation-range: entry 0px entry 240px;
+    }
+  }
+}
+
 /* ───────── Wizard de inscripción ───────── */
 @keyframes step-in {
   from {
