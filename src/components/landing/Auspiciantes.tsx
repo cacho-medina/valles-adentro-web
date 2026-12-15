@@ -59,17 +59,19 @@ export function Auspiciantes() {
           Nos acompañan
         </SectionHeading>
       </Reveal>
-      <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto">
-        <ul
-          className="flex w-max animate-[marquee_var(--duracion)_linear_infinite] gap-4 py-2 pr-4 group-focus-within:[animation-play-state:paused] sm:gap-6 sm:pr-6 pointer-fine:group-hover:[animation-play-state:paused]"
-          style={{ "--duracion": duracion } as CSSProperties}
-        >
-          {cinta.map((a, i) => (
-            <li key={i} className="list-none" aria-hidden={i >= auspiciantes.length || undefined}>
-              <Logo a={a} oculto={i >= auspiciantes.length} />
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-10">
+        <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:overflow-x-auto">
+          <ul
+            className="flex w-max animate-[marquee_var(--duracion)_linear_infinite] gap-4 py-2 pr-4 group-focus-within:[animation-play-state:paused] sm:gap-6 sm:pr-6 pointer-fine:group-hover:[animation-play-state:paused]"
+            style={{ "--duracion": duracion } as CSSProperties}
+          >
+            {cinta.map((a, i) => (
+              <li key={i} className="list-none" aria-hidden={i >= auspiciantes.length || undefined}>
+                <Logo a={a} oculto={i >= auspiciantes.length} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
