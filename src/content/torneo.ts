@@ -8,6 +8,7 @@
  * Las fotos con `placeholder: true` deben reemplazarse por fotos reales.
  */
 import type { Torneo } from "./types";
+import { pexels } from "./pexels";
 
 import urna from "@/assets/img/valle/urna.webp";
 import pachamama from "@/assets/img/valle/pachamama.webp";
@@ -15,18 +16,22 @@ import totem from "@/assets/img/valle/totem.webp";
 import cardones from "@/assets/img/valle/cardones.webp";
 import quebrada from "@/assets/img/valle/quebrada.webp";
 
-import energiaDamas from "@/assets/img/fotos/energia-damas.webp";
 import sedeYokavil from "@/assets/img/fotos/sede-yokavil.webp";
 import sedeIllanes from "@/assets/img/fotos/sede-illanes.webp";
-import categoriasCancha from "@/assets/img/fotos/categorias-cancha.webp";
-import cab1 from "@/assets/img/fotos/caballeros-1.webp";
 import cab2 from "@/assets/img/fotos/caballeros-2.webp";
 import dam1 from "@/assets/img/fotos/damas-1.webp";
 import dam2 from "@/assets/img/fotos/damas-2.webp";
-import premioTrofeos from "@/assets/img/placeholders/premio-trofeos.webp";
-import premioRemeras from "@/assets/img/placeholders/premio-remeras.webp";
-import premioEfectivo from "@/assets/img/placeholders/premio-efectivo.webp";
-import premioSorpresa from "@/assets/img/placeholders/premio-sorpresa.webp";
+
+// Fotos de stock (Pexels) donde todavía no hay fotos propias.
+const stock = {
+  caballeros: pexels(37978999, 2400, 1600),
+  energia: pexels(34079995, 2400, 1600),
+  categorias: pexels(40775997, 2400, 1600),
+  trofeos: pexels(29707905, 2400, 1350),
+  remeras: pexels(18186105, 2400, 1600),
+  efectivo: pexels(4636069, 2400, 1600),
+  sorpresa: pexels(1303087, 2400, 1600),
+};
 
 export const torneo: Torneo = {
   nombre: "Valle Adentro",
@@ -103,7 +108,7 @@ export const torneo: Torneo = {
         { id: "5ta", etiqueta: "5ta", descripcion: "Nivel avanzado" },
       ],
       fotos: [
-        { src: cab1, alt: "Jugador de caballeros devolviendo en la cancha de Illanes" },
+        { src: stock.caballeros, alt: "Dos jugadores de pádel disputando un punto en una cancha azul" },
         { src: cab2, alt: "Jugadores de pádel posando juntos después de un torneo" },
       ],
     },
@@ -127,22 +132,22 @@ export const torneo: Torneo = {
     {
       titulo: "Trofeos",
       descripcion: "Para los campeones de cada categoría.",
-      foto: { src: premioTrofeos, alt: "Trofeos", placeholder: true },
+      foto: { src: stock.trofeos, alt: "Copas doradas alineadas sobre una mesa" },
     },
     {
       titulo: "Remeras",
       descripcion: "Remeras oficiales del circuito.",
-      foto: { src: premioRemeras, alt: "Remeras", placeholder: true },
+      foto: { src: stock.remeras, alt: "Dos remeras dobladas, una blanca y una negra" },
     },
     {
       titulo: "Efectivo",
       descripcion: "Premios en dinero en cada fecha.",
-      foto: { src: premioEfectivo, alt: "Efectivo", placeholder: true },
+      foto: { src: stock.efectivo, alt: "Billetes y monedas de pesos argentinos" },
     },
     {
       titulo: "Premio sorpresa",
       descripcion: "Uno distinto en cada fecha.",
-      foto: { src: premioSorpresa, alt: "Premio sorpresa", placeholder: true },
+      foto: { src: stock.sorpresa, alt: "Cajas de regalo con moños sobre una mesa de madera" },
     },
   ],
 
@@ -161,11 +166,10 @@ export const torneo: Torneo = {
 
   fotos: {
     hero: { src: cardones, alt: "Cardones y cerros de los Valles Calchaquíes" },
-    energia: { src: energiaDamas, alt: "Partido de damas en la cancha al aire libre de Yokavil" },
+    energia: { src: stock.energia, alt: "Jugadoras de pádel en plena volea en una cancha al aire libre" },
     categoriasDefault: {
-      src: categoriasCancha,
-      alt: "Cancha de pádel al aire libre en Yokavil, con pinos y cielo despejado",
-      posicion: "50% 60%",
+      src: stock.categorias,
+      alt: "Pelotas de pádel sobre una cancha azul al sol",
     },
     cardones: { src: cardones, alt: "Cardones y cerros de los Valles Calchaquíes" },
     quebrada: {
