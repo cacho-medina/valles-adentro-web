@@ -89,27 +89,9 @@ export function Sedes({ sedes = torneo.sedes }: { sedes?: Sede[] }) {
               </span>
             )}
           </div>
-          <div className="absolute inset-x-5 bottom-6 flex flex-wrap items-end justify-between gap-5 sm:inset-x-8 sm:bottom-8">
-            <span className="h-display text-sunset text-[clamp(3.5rem,11vw,7.5rem)] leading-[.85]">
-              {sede.nombreCorto}
-            </span>
-            <div className="hidden gap-3 sm:flex">
-              {sedes.map((s, i) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setActiva(i)}
-                  aria-label={`Ver ${s.nombre}`}
-                  className={cn(
-                    "relative h-[92px] w-[150px] overflow-hidden rounded-[14px] border-[3px] transition-[translate,border-color] hover:-translate-y-1",
-                    i === activa ? "border-orange" : "border-cream/30",
-                  )}
-                >
-                  <Image src={s.foto.src} alt="" fill sizes="150px" className="object-cover" />
-                </button>
-              ))}
-            </div>
-          </div>
+          <span className="h-display text-sunset absolute inset-x-5 bottom-6 text-[clamp(3.5rem,11vw,7.5rem)] leading-[.85] sm:inset-x-8 sm:bottom-8">
+            {sede.nombreCorto}
+          </span>
         </div>
       </div>
     </section>

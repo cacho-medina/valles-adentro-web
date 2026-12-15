@@ -14,6 +14,14 @@ type Activa = { rama: Rama; nivel: string; foto: number } | null;
 
 const abreviar = (s: string) => (s.length > 7 ? `${s.slice(0, 5)}.` : s);
 
+/**
+ * Tamaño del nombre de la categoría sobre la foto: el de siempre, salvo que el
+ * nombre sea largo (por ejemplo "Principiantes") y no entre en el ancho del
+ * cuadro; ahí se achica para que se lea entero.
+ */
+const tamanoNivel = (texto: string) =>
+  `min(clamp(2.5rem, 3.4vw, 3.5rem), ${(100 / (texto.length * 0.7)).toFixed(2)}cqi)`;
+
 export function Categorias() {
   const [activa, setActiva] = useState<Activa>(null);
   const def = torneo.fotos.categoriasDefault;
@@ -76,7 +84,7 @@ export function Categorias() {
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,11,16,0)_45%,rgba(20,11,16,.88)_100%)]"
               />
               <div
-                className="absolute inset-x-6 bottom-6 flex flex-col items-start gap-2"
+                className="@container absolute inset-x-6 bottom-6 flex flex-col items-start gap-2"
                 aria-live="polite"
               >
                 <BrushLabel
@@ -85,7 +93,10 @@ export function Categorias() {
                 >
                   {ramaActiva ? ramaActiva.nombre : "Pasá por una categoría"}
                 </BrushLabel>
-                <span className="h-display text-sunset text-[clamp(2.5rem,3.4vw,3.5rem)] leading-[.9]">
+                <span
+                  className="h-display text-sunset leading-[.9] whitespace-nowrap"
+                  style={{ fontSize: tamanoNivel(activa ? activa.nivel : "8 categorías") }}
+                >
                   {activa ? activa.nivel : "8 categorías"}
                 </span>
               </div>

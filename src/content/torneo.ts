@@ -27,6 +27,10 @@ const stock = {
   caballeros: pexels(37978999, 2400, 1600),
   energia: pexels(34079995, 2400, 1600),
   categorias: pexels(40775997, 2400, 1600),
+  caballeros6ta: pexels(38031043, 2400, 1600),
+  caballeros5ta: pexels(40136712, 2400, 3600),
+  damas7ma: pexels(35248475, 2400, 3600),
+  damas6ta: pexels(35248338, 2400, 3600),
   trofeos: pexels(29707905, 2400, 1350),
   remeras: pexels(18186105, 2400, 1600),
   efectivo: pexels(4636069, 2400, 1600),
@@ -85,7 +89,10 @@ export const torneo: Torneo = {
       nombreCorto: "Yokavil",
       direccion: null,
       mapsUrl: null,
-      foto: { src: sedeYokavil, alt: "Cancha al aire libre del Complejo Yokavil, rodeada de árboles" },
+      foto: {
+        src: sedeYokavil,
+        alt: "Cancha al aire libre del Complejo Yokavil, rodeada de árboles",
+      },
     },
     {
       id: "illanes",
@@ -93,7 +100,10 @@ export const torneo: Torneo = {
       nombreCorto: "Illanes",
       direccion: null,
       mapsUrl: null,
-      foto: { src: sedeIllanes, alt: "Partido en la cancha techada de Illanes Pádel, con público mirando" },
+      foto: {
+        src: sedeIllanes,
+        alt: "Partido en la cancha techada de Illanes Pádel, con público mirando",
+      },
     },
   ],
 
@@ -108,8 +118,19 @@ export const torneo: Torneo = {
         { id: "5ta", etiqueta: "5ta", descripcion: "Nivel avanzado" },
       ],
       fotos: [
-        { src: stock.caballeros, alt: "Dos jugadores de pádel disputando un punto en una cancha azul" },
+        {
+          src: stock.caballeros,
+          alt: "Dos jugadores de pádel disputando un punto en una cancha azul",
+        },
         { src: cab2, alt: "Jugadores de pádel posando juntos después de un torneo" },
+        {
+          src: stock.caballeros6ta,
+          alt: "Jugador de pádel de remera blanca esperando la pelota en una cancha azul",
+        },
+        {
+          src: stock.caballeros5ta,
+          alt: "Dos jugadores de pádel saltando a la red para pegarle a la pelota",
+        },
       ],
     },
     {
@@ -124,6 +145,11 @@ export const torneo: Torneo = {
       fotos: [
         { src: dam1, alt: "Jugadora de damas devolviendo de revés en la cancha de Yokavil" },
         { src: dam2, alt: "Jugadora de damas en la red durante un partido nocturno" },
+        {
+          src: stock.damas7ma,
+          alt: "Jugadora de pádel preparando un golpe en una cancha azul techada",
+        },
+        { src: stock.damas6ta, alt: "Jugadora de pádel volea en la red de una cancha techada" },
       ],
     },
   ],
@@ -166,7 +192,10 @@ export const torneo: Torneo = {
 
   fotos: {
     hero: { src: cardones, alt: "Cardones y cerros de los Valles Calchaquíes" },
-    energia: { src: stock.energia, alt: "Jugadoras de pádel en plena volea en una cancha al aire libre" },
+    energia: {
+      src: stock.energia,
+      alt: "Jugadoras de pádel en plena volea en una cancha al aire libre",
+    },
     categoriasDefault: {
       src: stock.categorias,
       alt: "Pelotas de pádel sobre una cancha azul al sol",
