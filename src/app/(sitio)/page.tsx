@@ -11,11 +11,19 @@ import { Premios } from "@/components/landing/Premios";
 import { Sedes } from "@/components/landing/Sedes";
 import { Marquee } from "@/components/ui/Marquee";
 import { torneo } from "@/content/torneo";
+import type { FechaId } from "@/content/types";
 import { aplicarPanel, fechasAbiertas } from "@/content/torneo-vivo";
 import { obtenerEstadoPanel } from "@/lib/panel/servidor";
 
-const cinta = (abiertas: boolean) => [
-  abiertas ? "Inscripciones abiertas" : "Inscripciones cerradas",
+const cinta = (abiertas: boolean, fechas: FechaId[]) => [
+  !abiertas || fechas.length === 0
+    ? "Inscripciones cerradas"
+    : fechas.length === torneo.fechas.length
+      ? "Inscripciones abiertas"
+      : `Inscripción abierta: ${torneo.fechas
+          .filter((f) => fechas.includes(f.id))
+          .map((f) => f.mes)
+          .join(" y ")}`,
   torneo.fechas.map((f) => f.mes).join(" · "),
   `${torneo.lugar.ciudad}, ${torneo.lugar.provincia}`,
   `${torneo.fechas.length} torneos, 1 temporada`,
@@ -25,14 +33,15 @@ export default async function Home() {
   // Precio, datos de pago y direcciones salen del panel; si no responde, de `torneo.ts`.
   const vivo = await obtenerEstadoPanel();
   const t = aplicarPanel(torneo, vivo);
+  const abiertas = fechasAbiertas(torneo, vivo);
   return (
     <>
       <DatosEstructurados precio={t.pago.precioPorFecha} />
       <Hero />
-      <Marquee items={cinta(vivo?.inscripcionesAbiertas ?? true)} />
+      <Marquee items={cinta(vivo?.inscripcionesAbiertas ?? true, abiertas)} />
       <Manifiesto />
       <Energia />
-      <Fechas abiertas={fechasAbiertas(torneo, vivo)} />
+      <Fechas abiertas={abiertas} />
       <Sedes sedes={t.sedes} />
       <Categorias />
       <Premios />
