@@ -42,7 +42,8 @@ describe("format", () => {
 });
 
 describe("total", () => {
-  it("multiplica por fechas", () => expect(calcularTotal(15000, 3)).toBe(45000));
+  it("multiplica por los 2 jugadores y por fechas", () =>
+    expect(calcularTotal(15000, 3)).toBe(90000));
   it("devuelve null sin precio", () => expect(calcularTotal(null, 2)).toBeNull());
 });
 

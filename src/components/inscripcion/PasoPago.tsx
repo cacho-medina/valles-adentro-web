@@ -128,12 +128,15 @@ export function PasoPago({
                 Datos para transferir
               </BrushLabel>
               <div className="flex flex-col items-end">
-                <span className="caps text-[#5A4636]">Monto</span>
+                <span className="caps text-[#5A4636]">Total de la pareja</span>
                 <span className="h-display text-3xl">
                   {total === null ? "A confirmar" : formatARS(total)}
                 </span>
                 <span className="text-xs text-[#5A4636]">
-                  por pareja · {cantidadFechas} {cantidadFechas === 1 ? "fecha" : "fechas"}
+                  {pago.precioPorFecha === null
+                    ? "por jugador y por fecha"
+                    : `${formatARS(pago.precioPorFecha)} por jugador`}{" "}
+                  · {cantidadFechas} {cantidadFechas === 1 ? "fecha" : "fechas"}
                 </span>
               </div>
             </div>

@@ -59,7 +59,7 @@ export interface Organizador {
 }
 
 export interface DatosPago {
-  /** Precio por pareja y por fecha, en pesos. null = a confirmar */
+  /** Precio por jugador y por fecha, en pesos (la pareja paga el doble). null = a confirmar */
   precioPorFecha: number | null;
   alias: string | null;
   cbu: string | null;

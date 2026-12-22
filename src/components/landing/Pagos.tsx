@@ -91,7 +91,7 @@ export function Pagos({
             ))}
           </ol>
           <p className="text-sm font-semibold text-[#5A4636]">
-            Valor por pareja y por fecha:{" "}
+            Valor por jugador y por fecha:{" "}
             <strong className="text-ink">
               {precio === null ? "a confirmar" : formatARS(precio)}
             </strong>
