@@ -183,7 +183,9 @@ export function Wizard({
     (s.paso === 1
       ? s.fechas.length
         ? `${s.fechas.length} ${s.fechas.length === 1 ? "fecha" : "fechas"}: ${fechasTexto}`
-        : "Elegí una o más fechas"
+        : fechasAbiertas.length === 1
+          ? "Elegí la fecha para seguir"
+          : "Elegí una o más fechas"
       : s.paso === 2
         ? `${fechasTexto} · ${categoria ? categoriaTexto : "elegí la categoría"}`
         : `Completando jugador/a ${s.activo + 1}`);

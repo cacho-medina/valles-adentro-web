@@ -82,7 +82,7 @@ function Tarjeta({
         sizes="(min-width: 768px) 33vw, 100vw"
         className={cn(
           "ease-out-soft object-cover transition-transform duration-[1.2s]",
-          cerrada ? "grayscale-[.6]" : "group-hover:scale-[1.08]",
+          cerrada ? "opacity-60 grayscale-[.6]" : "group-hover:scale-[1.08]",
         )}
         style={{ objectPosition: f.foto.posicion }}
       />

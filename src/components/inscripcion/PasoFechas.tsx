@@ -14,7 +14,7 @@ function bajada(abiertas: FechaId[]): string {
   if (abiertas.length === ORDEN.length) return "Pueden elegir una, dos o las tres.";
   const meses = unirConY(torneo.fechas.filter((f) => abiertas.includes(f.id)).map((f) => f.mes));
   if (abiertas.length === 0) return "Todavía no hay fechas abiertas para inscribirse.";
-  return `Por ahora ${abiertas.length === 1 ? "está abierta" : "están abiertas"} ${meses}. Las fechas se abren de a una, cuando termina la anterior.`;
+  return `Por ahora la inscripción está abierta solo para ${meses}. Las fechas se abren de a una, cuando termina la anterior.`;
 }
 
 export function PasoFechas({
@@ -82,7 +82,7 @@ export function PasoFechas({
                 fetchPriority={i === 0 ? "high" : "auto"}
                 className={cn(
                   "object-cover transition-transform duration-700",
-                  cerrada ? "grayscale-[.7]" : "group-hover:scale-105",
+                  cerrada ? "opacity-60 grayscale-[.7]" : "group-hover:scale-105",
                 )}
                 style={{ objectPosition: f.foto.posicion }}
               />
