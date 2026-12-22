@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cabecera } from "@/components/inscripcion/Cabecera";
 import { Wizard } from "@/components/inscripcion/Wizard";
 import { torneo } from "@/content/torneo";
+import { fechasAbiertas } from "@/content/torneo-vivo";
 import { obtenerEstadoPanel } from "@/lib/panel/servidor";
 
 const descripcion =
@@ -43,6 +44,7 @@ export default async function InscripcionPage() {
         pago={vivo?.pago ?? torneo.pago}
         abiertas={vivo?.inscripcionesAbiertas ?? true}
         llenos={vivo?.llenos ?? []}
+        fechasAbiertas={fechasAbiertas(torneo, vivo)}
       />
     </main>
   );

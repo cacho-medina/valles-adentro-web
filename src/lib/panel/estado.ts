@@ -22,6 +22,10 @@ const respuestaTorneo = z.object({
     banco: texto,
   }),
   sedes: z.array(z.object({ id: z.string(), direccion: texto, mapsUrl: urlSegura })),
+  /** Un panel viejo no manda `inscripcionAbierta`: entonces valen los datos fijos. */
+  fechas: z
+    .array(z.object({ id: z.string(), inscripcionAbierta: z.boolean().optional() }))
+    .optional(),
   cupos: z.array(
     z.object({
       fechaId: z.string(),
@@ -39,6 +43,8 @@ export interface EstadoPanel {
   sedes: Record<string, { direccion: string | null; mapsUrl: string | null }>;
   /** Claves `fecha:rama-nivel` sin lugar (las parejas nuevas quedan en lista de espera). */
   llenos: string[];
+  /** Ids de las fechas con la inscripción abierta. null si el panel no lo informa. */
+  fechasAbiertas: string[] | null;
 }
 
 export const claveCupo = (fechaId: string, rama: string, nivel: string) =>
@@ -62,6 +68,10 @@ export function leerEstadoPanel(json: unknown): EstadoPanel | null {
       r.data.sedes.map((s) => [s.id, { direccion: s.direccion, mapsUrl: s.mapsUrl }]),
     ),
     llenos: r.data.cupos.filter((c) => c.lleno).map((c) => `${c.fechaId}:${c.categoriaId}`),
+    fechasAbiertas:
+      r.data.fechas && r.data.fechas.every((f) => f.inscripcionAbierta !== undefined)
+        ? r.data.fechas.filter((f) => f.inscripcionAbierta).map((f) => f.id)
+        : null,
   };
 }
 

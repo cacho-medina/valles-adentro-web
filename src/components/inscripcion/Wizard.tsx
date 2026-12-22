@@ -9,6 +9,7 @@ import { inscripcionSchema } from "@/lib/inscripcion/schema";
 import {
   leerResultado,
   textoYaInscripto,
+  unirConY,
   type ResultadoInscripcion,
 } from "@/lib/inscripcion/respuesta";
 import { mensajeInscripcion } from "@/lib/inscripcion/whatsapp";
@@ -23,22 +24,25 @@ import { PasoPareja } from "./PasoPareja";
 import { Stepper } from "./Stepper";
 
 const CLAVE = "valle-adentro:inscripcion";
-const IDS = torneo.fechas.map((f) => f.id);
+const POR_DEFECTO = torneo.fechas.filter((f) => f.inscripcionAbierta).map((f) => f.id);
 
-function fechaDeUrl(valor: string | null): FechaId[] {
-  return valor && (IDS as string[]).includes(valor) ? [valor as FechaId] : [];
+function fechaDeUrl(valor: string | null, abiertas: FechaId[]): FechaId[] {
+  return valor && (abiertas as string[]).includes(valor) ? [valor as FechaId] : [];
 }
 
 export function Wizard({
   pago = torneo.pago,
   abiertas = true,
   llenos = [],
+  fechasAbiertas = POR_DEFECTO,
 }: {
   /** Datos de pago (del panel si está conectado). */
   pago?: DatosPago;
   abiertas?: boolean;
   /** Claves `fecha:rama-nivel` sin cupo. */
   llenos?: string[];
+  /** Fechas con la inscripción abierta (se abren de a una). */
+  fechasAbiertas?: FechaId[];
 }) {
   // Se renderiza sin depender de la URL para que el formulario salga en el HTML estático;
   // la fecha de ?fecha= y el borrador guardado se aplican al montar.
@@ -51,7 +55,10 @@ export function Wizard({
 
   // Al montar: fecha preseleccionada desde ?fecha= y borrador de esta pestaña (si se recargó).
   useEffect(() => {
-    const desdeUrl = fechaDeUrl(new URLSearchParams(window.location.search).get("fecha"));
+    const desdeUrl = fechaDeUrl(
+      new URLSearchParams(window.location.search).get("fecha"),
+      fechasAbiertas,
+    );
     let estado: Estado | null = null;
     try {
       const guardado = sessionStorage.getItem(CLAVE);
@@ -59,12 +66,19 @@ export function Wizard({
     } catch {
       /* sin almacenamiento: se arranca de cero */
     }
+    // Un borrador viejo puede tener fechas que hoy están cerradas.
+    if (estado && estado.paso < 4) {
+      const fechas = estado.fechas.filter((f) => fechasAbiertas.includes(f));
+      if (fechas.length !== estado.fechas.length) estado = { ...estado, fechas, paso: 1 };
+    }
     if (estado) {
       if (desdeUrl.length && estado.paso === 1) estado.fechas = desdeUrl;
       dispatch({ tipo: "restaurar", estado });
     } else if (desdeUrl.length) {
       dispatch({ tipo: "restaurar", estado: estadoInicial(desdeUrl) });
     }
+    // Solo al montar: las fechas abiertas vienen del servidor y no cambian en la página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -133,8 +147,11 @@ export function Wizard({
         return;
       }
       if (res.status === 403) {
+        const c = (cuerpo ?? {}) as { error?: string; fechas?: string[] };
         setErrorEnvio(
-          "Las inscripciones están cerradas. Escribile a la organización por WhatsApp.",
+          c.error === "fecha_cerrada"
+            ? `La inscripción a ${unirConY(mesesDe(c.fechas ?? []))} todavía no está abierta. Volvé al paso 1 y sacala.`
+            : "Las inscripciones están cerradas. Escribile a la organización por WhatsApp.",
         );
         return;
       }
@@ -182,6 +199,7 @@ export function Wizard({
         {s.paso === 1 && (
           <PasoFechas
             fechas={s.fechas}
+            abiertas={fechasAbiertas}
             toggle={(id, orden) => dispatch({ tipo: "toggleFecha", id, orden })}
             todas={(orden) => dispatch({ tipo: "todasFechas", orden })}
           />

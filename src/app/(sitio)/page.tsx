@@ -11,7 +11,7 @@ import { Premios } from "@/components/landing/Premios";
 import { Sedes } from "@/components/landing/Sedes";
 import { Marquee } from "@/components/ui/Marquee";
 import { torneo } from "@/content/torneo";
-import { aplicarPanel } from "@/content/torneo-vivo";
+import { aplicarPanel, fechasAbiertas } from "@/content/torneo-vivo";
 import { obtenerEstadoPanel } from "@/lib/panel/servidor";
 
 const cinta = (abiertas: boolean) => [
@@ -32,7 +32,7 @@ export default async function Home() {
       <Marquee items={cinta(vivo?.inscripcionesAbiertas ?? true)} />
       <Manifiesto />
       <Energia />
-      <Fechas />
+      <Fechas abiertas={fechasAbiertas(torneo, vivo)} />
       <Sedes sedes={t.sedes} />
       <Categorias />
       <Premios />

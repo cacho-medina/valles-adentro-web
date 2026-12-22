@@ -1,5 +1,5 @@
 import type { EstadoPanel } from "@/lib/panel/estado";
-import type { Torneo } from "./types";
+import type { FechaId, Torneo } from "./types";
 
 /**
  * Pone sobre los datos fijos del sitio lo que viene del panel (precio, datos bancarios
@@ -15,4 +15,12 @@ export function aplicarPanel(base: Torneo, vivo: EstadoPanel | null): Torneo {
       return v ? { ...s, direccion: v.direccion, mapsUrl: v.mapsUrl } : s;
     }),
   };
+}
+
+/** Fechas en las que hoy se puede inscribir: las que dice el panel o, sin panel, las fijas. */
+export function fechasAbiertas(base: Torneo, vivo: EstadoPanel | null): FechaId[] {
+  const abiertas = vivo?.fechasAbiertas;
+  return base.fechas
+    .filter((f) => (abiertas ? abiertas.includes(f.id) : f.inscripcionAbierta))
+    .map((f) => f.id);
 }

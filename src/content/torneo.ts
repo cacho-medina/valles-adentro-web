@@ -50,6 +50,7 @@ export const torneo: Torneo = {
   fechas: [
     {
       id: "ene",
+      inscripcionAbierta: true,
       numero: "01",
       mes: "Enero",
       dias: ["2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"],
@@ -62,6 +63,7 @@ export const torneo: Torneo = {
     },
     {
       id: "feb",
+      inscripcionAbierta: false,
       numero: "02",
       mes: "Febrero",
       dias: ["2027-02-11", "2027-02-12", "2027-02-13", "2027-02-14"],
@@ -74,6 +76,7 @@ export const torneo: Torneo = {
     },
     {
       id: "mar",
+      inscripcionAbierta: false,
       numero: "03",
       mes: "Marzo",
       dias: ["2027-03-11", "2027-03-12", "2027-03-13", "2027-03-14"],

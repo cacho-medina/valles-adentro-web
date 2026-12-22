@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { aplicarPanel } from "@/content/torneo-vivo";
+import { aplicarPanel, fechasAbiertas } from "@/content/torneo-vivo";
 import type { Torneo } from "@/content/types";
 import { CONTRATO_SHA256 } from "@/lib/inscripcion/contrato";
 import { leerResultado, textoYaInscripto, unirConY } from "@/lib/inscripcion/respuesta";
@@ -155,5 +155,33 @@ describe("cuadros y ranking del panel", () => {
     const raro = structuredClone(cuadros);
     raro.cuadros[0]!.zonas[0]!.partidos[0]!.horario = "mañana";
     expect(leerCuadros(raro)?.cuadros[0]?.zonas[0]?.partidos[0]?.horario).toBeNull();
+  });
+});
+
+describe("fechas abiertas", () => {
+  const base = {
+    fechas: [
+      { id: "ene", inscripcionAbierta: true },
+      { id: "feb", inscripcionAbierta: false },
+      { id: "mar", inscripcionAbierta: false },
+    ],
+  } as unknown as Torneo;
+  it("sin panel usa las fijas", () => {
+    expect(fechasAbiertas(base, null)).toEqual(["ene"]);
+  });
+  it("con panel usa lo que dice el panel", () => {
+    const vivo = leerEstadoPanel({
+      ...respuestaPanel,
+      fechas: [
+        { id: "ene", inscripcionAbierta: false },
+        { id: "feb", inscripcionAbierta: true },
+        { id: "mar", inscripcionAbierta: false },
+      ],
+    });
+    expect(fechasAbiertas(base, vivo)).toEqual(["feb"]);
+  });
+  it("un panel que no informa las fechas deja las fijas", () => {
+    expect(leerEstadoPanel(respuestaPanel)?.fechasAbiertas).toBeNull();
+    expect(fechasAbiertas(base, leerEstadoPanel(respuestaPanel))).toEqual(["ene"]);
   });
 });

@@ -20,6 +20,11 @@ export interface Fecha {
   dias: string[];
   nota: string;
   foto: Foto;
+  /**
+   * Si se aceptan inscripciones para esta fecha. Se abren de a una: cuando termina
+   * una, la organización abre la siguiente desde el panel (que pisa este valor).
+   */
+  inscripcionAbierta: boolean;
 }
 
 export interface Sede {
