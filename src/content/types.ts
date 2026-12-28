@@ -93,6 +93,8 @@ export interface Torneo {
     categoriasDefault: Foto;
     cardones: Foto;
     quebrada: Foto;
+    /** Fondo de la cuenta regresiva del final del home. */
+    cta: Foto;
   };
 }
 

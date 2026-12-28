@@ -19,12 +19,12 @@ export function CtaFinal() {
       className="bg-ink relative overflow-hidden px-5 py-28 text-center sm:px-10 sm:pt-36 sm:pb-40"
     >
       <Image
-        src={torneo.fotos.quebrada.src}
+        src={torneo.fotos.cta.src}
         alt=""
         fill
         sizes="100vw"
         className="zoom-on-scroll object-cover"
-        style={{ objectPosition: "50% 60%" }}
+        style={{ objectPosition: torneo.fotos.cta.posicion }}
       />
       <div
         aria-hidden="true"
@@ -41,7 +41,9 @@ export function CtaFinal() {
         <BrushLabel className="text-xl sm:text-[26px]">La temporada arranca en</BrushLabel>
         <Countdown hasta={torneo.inicio} variante="grande" className="w-full max-w-[800px]" />
         <h2 className="h-display mt-2 text-[clamp(2.6rem,7vw,4rem)] leading-[.95]">
-          No te quedes <span className="text-sunset">afuera del valle</span>
+          No te quedes <span className="text-sunset">afuera</span>
+          <br />
+          <span className="text-sunset">del valle</span>
         </h2>
         <p className="text-dust max-w-[560px] text-base leading-relaxed sm:text-[17px]">
           Primera fecha: {diaInicio} en {torneo.lugar.ciudad}. Armá tu pareja, elegí tu categoría y

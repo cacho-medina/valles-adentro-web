@@ -18,6 +18,7 @@ import quebrada from "@/assets/img/valle/quebrada.webp";
 
 import sedeYokavil from "@/assets/img/fotos/sede-yokavil.webp";
 import sedeIllanes from "@/assets/img/fotos/sede-illanes.webp";
+import canchaCta from "@/assets/img/fotos/cancha-cta.webp";
 import cab2 from "@/assets/img/fotos/caballeros-2.webp";
 import dam1 from "@/assets/img/fotos/damas-1.webp";
 import dam2 from "@/assets/img/fotos/damas-2.webp";
@@ -208,6 +209,11 @@ export const torneo: Torneo = {
       src: quebrada,
       alt: "Quebrada con álamos y río en Santa María",
       posicion: "50% 55%",
+    },
+    cta: {
+      src: canchaCta,
+      alt: "Cancha de pádel al aire libre entre árboles, con paredes de vidrio",
+      posicion: "50% 70%",
     },
   },
 };
