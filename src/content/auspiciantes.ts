@@ -8,13 +8,18 @@
  *
  * Si la lista queda vacía, la sección no se muestra.
  */
-import hk from "@/assets/img/auspiciantes/hk.png";
+import hakaShoes from "@/assets/img/auspiciantes/haka-shoes.png";
 import jjjStore from "@/assets/img/auspiciantes/jjj-store.png";
 import koiStudio from "@/assets/img/auspiciantes/koi-studio.png";
 import type { Auspiciante } from "./types";
 
 export const auspiciantes: Auspiciante[] = [
-  { nombre: "JJJ Store", logo: jjjStore, url: null },
-  { nombre: "HK", logo: hk, url: null },
-  { nombre: "Koi Studio", logo: koiStudio, url: null, fondo: "oscuro" },
+  { nombre: "JJJ Store", logo: jjjStore, url: "https://jjjstore.vercel.app" },
+  { nombre: "Haka Shoes", logo: hakaShoes, url: "https://www.hakashoes.com.ar" },
+  {
+    nombre: "Koi Studio",
+    logo: koiStudio,
+    url: "https://www.koistudio.com.ar",
+    fondo: "oscuro",
+  },
 ];
