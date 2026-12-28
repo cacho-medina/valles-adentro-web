@@ -8,6 +8,7 @@
  *
  * Si la lista queda vacía, la sección no se muestra.
  */
+import dev0 from "@/assets/img/auspiciantes/dev0.svg";
 import hakaShoes from "@/assets/img/auspiciantes/haka-shoes.png";
 import jjjStore from "@/assets/img/auspiciantes/jjj-store.png";
 import koiStudio from "@/assets/img/auspiciantes/koi-studio.png";
@@ -22,4 +23,5 @@ export const auspiciantes: Auspiciante[] = [
     url: "https://www.koistudio.com.ar",
     fondo: "oscuro",
   },
+  { nombre: "dev0", logo: dev0, url: "https://www.joaquinmedina.com.ar" },
 ];
