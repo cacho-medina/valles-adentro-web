@@ -23,6 +23,11 @@ import cab2 from "@/assets/img/fotos/caballeros-2.webp";
 import dam1 from "@/assets/img/fotos/damas-1.webp";
 import dam2 from "@/assets/img/fotos/damas-2.webp";
 
+// Premios: imágenes que mandó la organización.
+import premioTrofeos from "@/assets/img/premios/trofeos.webp";
+import premioIndumentaria from "@/assets/img/premios/indumentaria.webp";
+import premioEfectivo from "@/assets/img/premios/premio-efectivo.webp";
+
 // Fotos de stock (Pexels) donde todavía no hay fotos propias.
 const stock = {
   caballeros: pexels(37978999, 2400, 1600),
@@ -32,9 +37,6 @@ const stock = {
   caballeros5ta: pexels(40136712, 2400, 3600),
   damas7ma: pexels(35248475, 2400, 3600),
   damas6ta: pexels(35248338, 2400, 3600),
-  trofeos: pexels(29707905, 2400, 1350),
-  remeras: pexels(18186105, 2400, 1600),
-  efectivo: pexels(4636069, 2400, 1600),
   sorpresa: pexels(1303087, 2400, 1600),
 };
 
@@ -161,22 +163,28 @@ export const torneo: Torneo = {
   premios: [
     {
       titulo: "Trofeos",
-      descripcion: "Para los campeones de cada categoría.",
-      foto: { src: stock.trofeos, alt: "Copas doradas alineadas sobre una mesa" },
+      descripcion: "Para campeones y subcampeones de cada categoría, de damas y de caballeros.",
+      foto: {
+        src: premioTrofeos,
+        alt: "Trofeos de campeona y subcampeona de Valle Adentro, 1ra fecha, enero",
+      },
     },
     {
-      titulo: "Remeras",
-      descripcion: "Remeras oficiales del circuito.",
-      foto: { src: stock.remeras, alt: "Dos remeras dobladas, una blanca y una negra" },
+      titulo: "Indumentaria",
+      descripcion: "Remera y short oficiales del circuito, para damas y caballeros.",
+      foto: {
+        src: premioIndumentaria,
+        alt: "Remera crema con verde y naranja y shorts de dama y de caballero de Valle Adentro",
+      },
     },
     {
       titulo: "Efectivo",
-      descripcion: "Premios en dinero en cada fecha.",
-      foto: { src: stock.efectivo, alt: "Billetes y monedas de pesos argentinos" },
+      descripcion: "$100.000 para la pareja campeona, en cada fecha.",
+      foto: { src: premioEfectivo, alt: "Placa de premio campeones de $100.000 de Valle Adentro" },
     },
     {
       titulo: "Premio sorpresa",
-      descripcion: "Uno distinto en cada fecha.",
+      descripcion: "Entradas para el festival La Reina del Yokavil.",
       foto: { src: stock.sorpresa, alt: "Cajas de regalo con moños sobre una mesa de madera" },
     },
   ],

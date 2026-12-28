@@ -42,7 +42,7 @@ export function Premios() {
               {/* En escritorio la foto aparece al pasar el mouse; en pantallas táctiles se ve siempre. */}
               <div
                 className={cn(
-                  "relative mt-2.5 h-[220px] overflow-hidden rounded-[20px] shadow-[0_24px_50px_-24px_rgba(20,11,16,.7)]",
+                  "relative mt-2.5 aspect-[3/2] w-full overflow-hidden rounded-[20px] shadow-[0_24px_50px_-24px_rgba(20,11,16,.7)]",
                   "ease-out-soft transition-[opacity,clip-path,translate] duration-600",
                   "pointer-fine:translate-y-5 pointer-fine:opacity-0 pointer-fine:[clip-path:inset(0_0_100%_0_round_20px)]",
                   "pointer-fine:group-hover:translate-y-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:[clip-path:inset(0_0_0_0_round_20px)]",
