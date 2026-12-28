@@ -12,7 +12,7 @@ function Logo({ a, oculto }: { a: Auspiciante; oculto: boolean }) {
     <Image
       src={a.logo}
       alt={oculto ? "" : a.nombre}
-      className="max-h-14 w-auto max-w-[140px] object-contain"
+      className="max-h-16 w-auto max-w-[140px] object-contain"
       sizes="140px"
     />
   ) : (
@@ -25,8 +25,10 @@ function Logo({ a, oculto }: { a: Auspiciante; oculto: boolean }) {
       {a.nombre}
     </span>
   );
-  const clase =
-    "bg-cream flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl px-4 shadow-[0_14px_30px_-18px_rgba(0,0,0,.8)] transition-transform duration-300 ease-out-soft";
+  const clase = cn(
+    "flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl px-4 shadow-[0_14px_30px_-18px_rgba(0,0,0,.8)] transition-transform duration-300 ease-out-soft",
+    a.fondo === "oscuro" ? "bg-ink ring-cream/15 ring-1" : "bg-cream",
+  );
   return a.url ? (
     <a
       href={a.url}

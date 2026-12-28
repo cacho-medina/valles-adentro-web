@@ -4,17 +4,17 @@
  * Para sumar uno:
  * 1. Guardá el logo en `src/assets/img/auspiciantes/` (ver LEEME.md ahí).
  * 2. Importalo arriba y agregá una entrada con `nombre`, `logo` y, si tiene, `url`.
- * 3. Borrá las entradas con `placeholder: true`.
+ *    Si el logo es blanco, agregá `fondo: "oscuro"` para que se vea.
  *
  * Si la lista queda vacía, la sección no se muestra.
  */
+import hk from "@/assets/img/auspiciantes/hk.png";
+import jjjStore from "@/assets/img/auspiciantes/jjj-store.png";
+import koiStudio from "@/assets/img/auspiciantes/koi-studio.png";
 import type { Auspiciante } from "./types";
 
-// import bodegaEjemplo from "@/assets/img/auspiciantes/bodega-ejemplo.png";
-
-export const auspiciantes: Auspiciante[] = Array.from({ length: 6 }, (_, i) => ({
-  nombre: `Auspiciante ${i + 1}`,
-  logo: null,
-  url: null,
-  placeholder: true,
-}));
+export const auspiciantes: Auspiciante[] = [
+  { nombre: "JJJ Store", logo: jjjStore, url: null },
+  { nombre: "HK", logo: hk, url: null },
+  { nombre: "Koi Studio", logo: koiStudio, url: null, fondo: "oscuro" },
+];

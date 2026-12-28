@@ -104,4 +104,6 @@ export interface Auspiciante {
   url: string | null;
   /** true mientras sea un lugar de reserva */
   placeholder?: boolean;
+  /** "oscuro" para logos blancos: la tarjeta va oscura en lugar de clara */
+  fondo?: "claro" | "oscuro";
 }
