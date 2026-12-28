@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { torneo } from "@/content/torneo";
 import type { Sede } from "@/content/types";
-import { orConfirmar } from "@/lib/placeholders";
 import { cn } from "@/lib/cn";
 
 export function Sedes({ sedes = torneo.sedes }: { sedes?: Sede[] }) {
@@ -68,26 +67,6 @@ export function Sedes({ sedes = torneo.sedes }: { sedes?: Sede[] }) {
           <div className="bg-ink/60 absolute top-6 left-5 inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 sm:left-8">
             <span className="caps">Sede {String(activa + 1).padStart(2, "0")}</span>
             <span aria-hidden="true" className="bg-orange size-3 rounded-full" />
-          </div>
-          <div
-            className="absolute top-6 right-5 flex flex-col gap-1 text-right sm:right-8"
-            aria-live="polite"
-          >
-            <span className="caps text-teal">Dirección</span>
-            {sede.mapsUrl ? (
-              <a
-                href={sede.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-bold underline underline-offset-4"
-              >
-                {orConfirmar(sede.direccion)}
-              </a>
-            ) : (
-              <span className={cn("font-bold", !sede.direccion && "text-cream/60 italic")}>
-                {orConfirmar(sede.direccion)}
-              </span>
-            )}
           </div>
           <span className="h-display text-sunset absolute inset-x-5 bottom-6 text-[clamp(3.5rem,11vw,7.5rem)] leading-[.85] sm:inset-x-8 sm:bottom-8">
             {sede.nombreCorto}
